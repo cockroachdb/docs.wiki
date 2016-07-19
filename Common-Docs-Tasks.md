@@ -1,5 +1,21 @@
 # Common Docs Tasks
 
-## Create new branch
-1. Switch to `gh-pages`, if you're not already there: `git checkout gh-pages`
-2. Create the new branch: `git checkout -b "<your branch name>"`
+This page is intended for CockroachDB writers.
+
+## Write Workflow
+1. Switch to `gh-pages`, if you're not already there: `git checkout gh-pages`.
+2. Create a new branch: `git checkout -b "<your branch name>"`.
+3. Write.
+4. See the files you've modified: `git status`.
+5. Stage files for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
+6. Commit changes: `git commit -m "good message describing changes"`.
+
+## Review Workflow
+1. Push local branch to server (first time): `git push -u origin <branch name>`.
+2. In UI, create a pull request with a brief description and assign a reviewer.
+3. Edit local branch based on feedback.
+4. Push edits to the server: `git push`.
+5. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
+6. Switch to you local `gh-pages` branch: `git checkout gh-pages`.
+7. Update `gh-pages`: `git pull`.
+8. Delete the local PR branch: `git branch -d <branch name>`.
