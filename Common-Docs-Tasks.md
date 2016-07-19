@@ -22,12 +22,16 @@ This page contains suggested steps for common docs workflows. It is intended for
 
 ## Publish Workflow
 
-## Squash Commits
+## Release Notes Workflow
 
-## Remove Commits
+## Other Tasks
 
-## Regenerate SQL Diagrams and Function Docs
+### Squash Commits
+
+### Remove Commits
+
+### Regenerate SQL Diagrams and Function Docs
 1. Get on your PR branch: `git checkout <branch name>`.
 2. Run: `make`. 
 
-## Change a SQL Diagram
+### Change a SQL Diagram
