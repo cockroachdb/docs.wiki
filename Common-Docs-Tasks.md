@@ -19,3 +19,15 @@ This page suggested steps for common docs workflows. It is intended for Cockroac
 6. Switch to `gh-pages`: `git checkout gh-pages`.
 7. Update `gh-pages`: `git pull`.
 8. Delete the local PR branch: `git branch -d <branch name>`.
+
+## Publish Workflow
+
+## Squash Commits
+
+## Remove Commits
+
+## Regenerate SQL Diagrams and Function Docs
+1. Get on your PR branch: `git checkout <branch name>`.
+2. Run: `make`. 
+
+## Change a SQL Diagram
