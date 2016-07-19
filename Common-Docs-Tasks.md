@@ -1,5 +1,3 @@
-# Common Docs Tasks
-
 This page contains suggested steps for common docs workflows. It is intended for CockroachDB writers.
 
 ## Write Workflow
