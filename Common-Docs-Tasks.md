@@ -1,6 +1,6 @@
 # Common Docs Tasks
 
-This page is intended for CockroachDB writers.
+This page suggested steps for common docs workflows. It is intended for CockroachDB writers.
 
 ## Write Workflow
 1. Switch to `gh-pages`, if you're not already there: `git checkout gh-pages`.
