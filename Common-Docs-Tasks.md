@@ -29,10 +29,11 @@ Once you're ready to have work reviewed:
 Once you've merged your changes with `gh-pages`, use TeamCity to push a new version to `cockroachlabs.com/docs`:
 
 1. Go to [teamcity.cockroachdb.com](https://teamcity.cockroachdb.com).
-2. Under **Internal > Docs > Test Docs**, click **Run**. This runs `gh-pages` through Jekyll and syncs the output to the `\testdocs` directory on dreamhost. 
-3. Go to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs) and make sure all's well.
-4. Back in TeamCity, under **Internal > Docs > Production Docs**, click **Run**. This runs `gh-pages` through Jekyll and syncs the output to the `\docs` directory on dreamhost. 
-3. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
+2. If it's your first time in TeamCity, click **Configure Visible Projects** in the upper right and move **Internal** from **Hidden projects** to **Visible projects**.
+3. Under **Internal > Docs > Test Docs**, click **Run**. This runs `gh-pages` through Jekyll and syncs the output to the `\testdocs` directory on dreamhost. 
+4. Go to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs) and make sure all's well.
+5. Back in TeamCity, under **Internal > Docs > Production Docs**, click **Run**. This runs `gh-pages` through Jekyll and syncs the output to the `\docs` directory on dreamhost. 
+6. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
 
 ## Release Notes Workflow
 
