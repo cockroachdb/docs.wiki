@@ -2,7 +2,7 @@ This page contains suggested steps for common docs workflows. It is intended for
 
 ## Write Workflow
 
-When you're starting on a new docs project:
+When you're starting a new docs project:
 
 1. Switch to `gh-pages`, if you're not already there: `git checkout gh-pages`.
 2. Create a new branch: `git checkout -b "<your branch name>"`.
