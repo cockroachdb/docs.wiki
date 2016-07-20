@@ -1,7 +1,7 @@
 This page contains suggested steps for common docs workflows. It is intended for CockroachDB writers.
 
 - [[Write|Common-Docs-Tasks#write]]
-- [[Review|Common-Docs-Tasks#review]]
+- [[Review|Common-Docs-Tasks#get-reviewed]]
 - [[Publish|Common-Docs-Tasks#publish]]
 - [[Release Notes|Common-Docs-Tasks#release-notes]]
 
@@ -15,7 +15,7 @@ When you're starting a new docs project:
 4. See the files you've modified: `git status`.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
-7. Start the [[Review|Common-Docs-Tasks#review]] workflow.
+7. Start the [[Review|Common-Docs-Tasks#get-reviewed]] workflow.
 
 ## Get Reviewed
 
@@ -51,7 +51,7 @@ The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Proce
 4. Make sure `version` and `build_time` in `data/strings.yml` are up-to-date.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
-7. Start the [[Review|Common-Docs-Tasks#review]] workflow.
+7. Start the [[Review|Common-Docs-Tasks#get-reviewed]] workflow.
    
 ## Other Tasks
 
