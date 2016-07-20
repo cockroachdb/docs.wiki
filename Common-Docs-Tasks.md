@@ -9,7 +9,7 @@ When you're starting a new docs project:
 3. Write.
 4. See the files you've modified: `git status`.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
-6. Commit your changes: `git commit -m "good message describing changes"`.
+6. Commit your changes: `git commit -m "<good message describing changes>"`.
 
 ## Review Workflow
 
@@ -37,6 +37,16 @@ Once you've merged your changes with `gh-pages`, use TeamCity to push a new vers
 
 ## Release Notes Workflow
 
+The [main wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#documentation) covers all aspects of the release notes process. Basically, Ben or another dev drafts the release notes and opens a docs PR. Once that's been merged:
+
+1. Update your local `gh-pages`: `git pull`.
+2. Create a new branch: `git checkout -b "release-note-updates"`.
+3. In the new release notes file, add links to docs, add **Doc Updates**, and make sure any Docs contributes are listed under **Contributors**. 
+4. Make sure `version` and `build_time` in `data/strings.yml` are up-to-date.
+5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
+6. Commit your changes: `git commit -m "<good message describing changes>"`.
+7. Start the [[Review Workflow|#review-workflow]].
+   
 ## Other Tasks
 
 ### Squash Commits
