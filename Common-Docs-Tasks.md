@@ -1,7 +1,7 @@
 This page contains suggested steps for common docs workflows. It is intended for CockroachDB writers.
 
 - [[Write|Common-Docs-Tasks#write]]
-- [[Review|Common-Docs-Tasks#get-reviewed]]
+- [[Get Reviewed|Common-Docs-Tasks#get-reviewed]]
 - [[Publish|Common-Docs-Tasks#publish]]
 - [[Release Notes|Common-Docs-Tasks#release-notes]]
 
