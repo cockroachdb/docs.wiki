@@ -38,7 +38,7 @@ Once you've merged your changes with `gh-pages`, use TeamCity to push a new vers
 
 ## Release Notes Workflow
 
-The [main wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#documentation) covers all aspects of the release notes process. Basically, Ben or another dev drafts the release notes and opens a docs PR. Once that's been merged:
+The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#documentation) covers all aspects of the release notes process. Basically, Ben or another dev drafts the release notes and opens a docs PR. Once that's been merged:
 
 1. Update your local `gh-pages`: `git pull`.
 2. Create a new branch: `git checkout -b "release-note-updates"`.
