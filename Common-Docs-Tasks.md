@@ -1,6 +1,11 @@
 This page contains suggested steps for common docs workflows. It is intended for CockroachDB writers.
 
-## Write Workflow
+- [[Write Worfklow|Common-Docs-Tasks#write]]
+- [[Review Worfklow|Common-Docs-Tasks#review]]
+- [[Publish Worfklow|Common-Docs-Tasks#publish]]
+- [[Release Notes Worfklow|Common-Docs-Tasks#release-notes]]
+
+## Write
 
 When you're starting a new docs project:
 
@@ -10,9 +15,9 @@ When you're starting a new docs project:
 4. See the files you've modified: `git status`.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
-7. Start the [[Review Worfklow|Common-Docs-Tasks#review-workflow]].
+7. Start the [[Review|Common-Docs-Tasks#review]] workflow.
 
-## Review Workflow
+## Get Reviewed
 
 Once you're ready to have work reviewed:
 
@@ -25,9 +30,9 @@ Once you're ready to have work reviewed:
 7. Update `gh-pages`: `git pull`.
 8. Delete the local PR branch: `git branch -d <branch name>`.
 
-Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the [[Publish Worfklow|Common-Docs-Tasks#publish-workflow]].
+Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the [[Publish|Common-Docs-Tasks#publish]] workflow.
 
-## Publish Workflow
+## Publish
 
 Once you've merged your changes with `gh-pages`, use TeamCity to push a new version to `cockroachlabs.com/docs`:
 
@@ -36,7 +41,7 @@ Once you've merged your changes with `gh-pages`, use TeamCity to push a new vers
 3. Under **Internal > Docs > Production Docs**, click **Run**. This runs `gh-pages` through Jekyll and syncs the output to the `\docs` directory on dreamhost. 
 4. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
 
-## Release Notes Workflow
+## Release Notes
 
 The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#documentation) covers all aspects of the release notes process. Basically, Ben or another dev drafts the release notes and opens a docs PR. Once that's been merged:
 
@@ -46,7 +51,7 @@ The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Proce
 4. Make sure `version` and `build_time` in `data/strings.yml` are up-to-date.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
-7. Start the [[Review Workflow|Common-Docs-Tasks#review-workflow]].
+7. Start the [[Review|Common-Docs-Tasks#review]] workflow.
    
 ## Other Tasks
 
