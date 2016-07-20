@@ -24,16 +24,16 @@ Once you're ready to have work reviewed:
 7. Update `gh-pages`: `git pull`.
 8. Delete the local PR branch: `git branch -d <branch name>`.
 
+When you merge with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to https://cockroachlabs.com/testdocs. It's a good idea to check that everything looks good there before moving to the Publish Workflow. 
+
 ## Publish Workflow
 
 Once you've merged your changes with `gh-pages`, use TeamCity to push a new version to `cockroachlabs.com/docs`:
 
 1. Go to [teamcity.cockroachdb.com](https://teamcity.cockroachdb.com).
 2. If it's your first time in TeamCity, click **Configure Visible Projects** in the upper right and move **Internal** from **Hidden projects** to **Visible projects**.
-3. Under **Internal > Docs > Test Docs**, click **Run**. This runs `gh-pages` through Jekyll and syncs the output to the `\testdocs` directory on dreamhost. 
-4. Go to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs) and make sure all's well.
-5. Back in TeamCity, under **Internal > Docs > Production Docs**, click **Run**. This runs `gh-pages` through Jekyll and syncs the output to the `\docs` directory on dreamhost. 
-6. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
+3. Under **Internal > Docs > Production Docs**, click **Run**. This runs `gh-pages` through Jekyll and syncs the output to the `\docs` directory on dreamhost. 
+4. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
 
 ## Release Notes Workflow
 
