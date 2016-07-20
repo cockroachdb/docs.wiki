@@ -8,16 +8,16 @@ When you're starting a new docs project:
 2. Create a new branch: `git checkout -b "<your branch name>"`.
 3. Write.
 4. See the files you've modified: `git status`.
-5. Stage files for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
-6. Commit changes: `git commit -m "good message describing changes"`.
+5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
+6. Commit your changes: `git commit -m "good message describing changes"`.
 
 ## Review Workflow
 
 Once you're ready to have work reviewed:
 
-1. Push local branch to server (first time): `git push -u origin <branch name>`.
-2. In UI, create a pull request with a brief description, and assign a reviewer.
-3. Edit local branch based on feedback.
+1. Push your local branch to the server (first time): `git push -u origin <branch name>`.
+2. Go to the [docs repo](https://github.com/cockroachdb/docs), create a pull request with a brief description, and assign a reviewer.
+3. Edit your local branch based on feedback.
 4. Push edits to the server: `git push`.
 5. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
 6. Switch to `gh-pages`: `git checkout gh-pages`.
