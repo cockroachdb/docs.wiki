@@ -1,9 +1,9 @@
 This page contains suggested steps for common docs workflows. It is intended for CockroachDB writers.
 
-- [[Write Worfklow|Common-Docs-Tasks#write]]
-- [[Review Worfklow|Common-Docs-Tasks#review]]
-- [[Publish Worfklow|Common-Docs-Tasks#publish]]
-- [[Release Notes Worfklow|Common-Docs-Tasks#release-notes]]
+- [[Write|Common-Docs-Tasks#write]]
+- [[Review|Common-Docs-Tasks#review]]
+- [[Publish|Common-Docs-Tasks#publish]]
+- [[Release Notes|Common-Docs-Tasks#release-notes]]
 
 ## Write
 
