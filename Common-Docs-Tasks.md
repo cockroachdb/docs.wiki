@@ -45,7 +45,7 @@ The [main wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#do
 4. Make sure `version` and `build_time` in `data/strings.yml` are up-to-date.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
-7. Start the [[Review Workflow|#review-workflow]].
+7. Start the [[Review Workflow|Common-Docs-Tasks#review-workflow]].
    
 ## Other Tasks
 
