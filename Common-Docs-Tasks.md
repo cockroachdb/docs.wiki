@@ -1,6 +1,9 @@
 This page contains suggested steps for common docs workflows. It is intended for CockroachDB writers.
 
 ## Write Workflow
+
+When you're starting on a new docs project:
+
 1. Switch to `gh-pages`, if you're not already there: `git checkout gh-pages`.
 2. Create a new branch: `git checkout -b "<your branch name>"`.
 3. Write.
@@ -9,6 +12,9 @@ This page contains suggested steps for common docs workflows. It is intended for
 6. Commit changes: `git commit -m "good message describing changes"`.
 
 ## Review Workflow
+
+Once you're ready to have work reviewed:
+
 1. Push local branch to server (first time): `git push -u origin <branch name>`.
 2. In UI, create a pull request with a brief description, and assign a reviewer.
 3. Edit local branch based on feedback.
@@ -19,6 +25,12 @@ This page contains suggested steps for common docs workflows. It is intended for
 8. Delete the local PR branch: `git branch -d <branch name>`.
 
 ## Publish Workflow
+
+Once you've merged your changes with `gh-pages`, use TeamCity to push a new version to [cockroachlabs.com/docs](https://cockroachlabs.com/docs):
+
+1. Go to [teamcity.cockroachdb.com](https://teamcity.cockroachdb.com).
+2. Under **Internal > Docs > Production Docs**, click **Run**. 
+3. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
 
 ## Release Notes Workflow
 
