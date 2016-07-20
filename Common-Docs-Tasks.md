@@ -24,7 +24,7 @@ Once you're ready to have work reviewed:
 7. Update `gh-pages`: `git pull`.
 8. Delete the local PR branch: `git branch -d <branch name>`.
 
-When you merge with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to https://cockroachlabs.com/testdocs. It's a good idea to check that everything looks good there before moving to the Publish Workflow. 
+Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the Publish Workflow. 
 
 ## Publish Workflow
 
