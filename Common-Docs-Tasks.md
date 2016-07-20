@@ -4,7 +4,7 @@ This page contains suggested steps for common docs workflows. It is intended for
 
 When you're starting a new docs project:
 
-1. Switch to `gh-pages`, if you're not already there: `git checkout gh-pages`.
+1. Switch to `gh-pages`: `git checkout gh-pages`.
 2. Create a new branch: `git checkout -b "<your branch name>"`.
 3. Write.
 4. See the files you've modified: `git status`.
