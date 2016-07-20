@@ -10,6 +10,7 @@ When you're starting a new docs project:
 4. See the files you've modified: `git status`.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
+7. Start the [[Review Worfklow|Common-Docs-Tasks#review-workflow]].
 
 ## Review Workflow
 
@@ -24,7 +25,7 @@ Once you're ready to have work reviewed:
 7. Update `gh-pages`: `git pull`.
 8. Delete the local PR branch: `git branch -d <branch name>`.
 
-Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the Publish Workflow. 
+Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the [[Publish Worfklow|Common-Docs-Tasks#publish-workflow]].
 
 ## Publish Workflow
 
