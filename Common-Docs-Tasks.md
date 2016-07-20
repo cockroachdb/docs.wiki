@@ -30,7 +30,7 @@ Once you've merged your changes with `gh-pages`, use TeamCity to push a new vers
 
 1. Go to [teamcity.cockroachdb.com](https://teamcity.cockroachdb.com).
 2. Under **Internal > Docs > Test Docs**, click **Run**. TeamCity will run `gh-pages` through Jekyll and sync the output to the `\testdocs` directory on dreamhost. 
-3. Go to 3. [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs) and make sure all's well.
+3. Go to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs) and make sure all's well.
 4. Back in TeamCity, under **Internal > Docs > Production Docs**, click **Run**. TeamCity will run `gh-pages` through Jekyll and sync the output to the `\docs` directory on dreamhost. 
 3. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
 
