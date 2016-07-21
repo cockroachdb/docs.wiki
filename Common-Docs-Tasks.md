@@ -1,9 +1,9 @@
 This page contains suggested steps for common docs tasks. It is intended for CockroachDB writers.
 
-- [Write](https://github.com/cockroachdb/docs/Common-Docs-Tasks#write)
-- [Get Reviewed](https://github.com/cockroachdb/docs/Common-Docs-Tasks#get-reviewed)
-- [Publish](https://github.com/cockroachdb/docs/Common-Docs-Tasks#publish)
-- [Release Notes](https://github.com/cockroachdb/docs/Common-Docs-Tasks#release-notes)
+- [Write](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#write)
+- [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
+- [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish)
+- [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
 
 ## Write
 
@@ -15,7 +15,7 @@ When you're starting a new docs project:
 4. See the files you've modified: `git status`.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
-7. Start the [Review](https://github.com/cockroachdb/docs/Common-Docs-Tasks#get-reviewed) workflow.
+7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
 
 ## Get Reviewed
 
@@ -30,7 +30,7 @@ Once you're ready to have work reviewed:
 7. Update `gh-pages`: `git pull`.
 8. Delete the local PR branch: `git branch -d <branch name>`.
 
-Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the [Publish](https://github.com/cockroachdb/docs/Common-Docs-Tasks#publish) workflow.
+Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish) workflow.
 
 ## Publish
 
@@ -51,7 +51,7 @@ The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Proce
 4. Make sure `version` and `build_time` in `data/strings.yml` are up-to-date.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
-7. Start the [Review](https://github.com/cockroachdb/docs/Common-Docs-Tasks#get-reviewed) workflow.
+7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
    
 ## Other Tasks
 
