@@ -1,4 +1,4 @@
-This page contains suggested steps for common docs tasks. It is intended for CockroachDB writers.
+This page contains suggested steps for common docs tasks. It is intended for internal CockroachDB contributors working from branches in the docs repo rather than from external forks. 
 
 - [Write](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#write)
 - [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
