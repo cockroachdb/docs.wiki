@@ -1,4 +1,4 @@
-Welcome to the docs wiki!
+Welcome to the CockroachDB docs wiki!
 
 This page contains suggested steps for common docs tasks. It is intended for CockroachDB writers.
 
