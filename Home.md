@@ -1,6 +1,6 @@
 Welcome to the docs wiki!
 
-This page contains suggested steps for common docs workflows. It is intended for CockroachDB writers.
+This page contains suggested steps for common docs tasks. It is intended for CockroachDB writers.
 
 - [[Write|Common-Docs-Tasks#write]]
 - [[Get Reviewed|Common-Docs-Tasks#get-reviewed]]
