@@ -1,7 +1,7 @@
 Welcome to the CockroachDB docs wiki!
 
 ## Common Docs Tasks
-- [Write](https://github.com/cockroachdb/docs/Common-Docs-Tasks#write)
-- [Get Reviewed](https://github.com/cockroachdb/docs/Common-Docs-Tasks#get-reviewed)
-- [Publish](https://github.com/cockroachdb/docs/Common-Docs-Tasks#publish)
-- [Release Notes](https://github.com/cockroachdb/docs/Common-Docs-Tasks#release-notes)
+- [Write](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#write)
+- [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
+- [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish)
+- [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
