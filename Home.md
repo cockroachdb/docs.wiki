@@ -2,7 +2,7 @@ Welcome to the CockroachDB docs wiki!
 
 This page contains suggested steps for common docs tasks. It is intended for CockroachDB writers.
 
-- [[Write|#write]]
+- [[Write]]
 - [[Get Reviewed|wiki#get-reviewed]]
 - [[Publish|#publish]]
 - [[Release Notes|wiki#release-notes]]
