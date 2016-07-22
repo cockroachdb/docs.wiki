@@ -108,4 +108,9 @@ If there have been any changes to our SQL syntax of functions, you need to regen
 
 ## Change a SQL Diagram
 
-Coming soon. In the meantime, you can just emulate simulate changes in [`main.go`](https://github.com/cockroachdb/docs/blob/gh-pages/generate/main.go#L168).
+To make our SQL diagrams more usable and intuitive, you can:
+
+- Rename parameters and unlink them so they don't point to our full SQL grammar
+- Inline parameters so users don't have to go to our full SQL grammar)
+
+For now, to learn how to make such changes, see [`main.go`](https://github.com/cockroachdb/docs/blob/gh-pages/generate/main.go#L168).
