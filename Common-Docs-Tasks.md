@@ -111,7 +111,7 @@ If there have been any changes to our SQL syntax of functions, you need to regen
 
 To make our SQL diagrams more usable and intuitive, you can:
 
-- Rename parameters and unlink them so they don't point to our full SQL grammar
-- Inline parameters so users don't have to go to our full SQL grammar)
+- Rename parameters and unlink them so they don't point to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
+- Inline parameters so users don't have to go to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 
 For now, to learn how to make such changes, see [`main.go`](https://github.com/cockroachdb/docs/blob/gh-pages/generate/main.go#L168).
