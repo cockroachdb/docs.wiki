@@ -8,3 +8,5 @@ See [CONTRIBUTING.md](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBU
 - [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
 - [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish)
 - [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
+- [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
+- [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
