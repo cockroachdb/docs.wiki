@@ -93,6 +93,7 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 If there have been any changes to our SQL syntax of functions, you need to regenerate our auto-created SQL diagrams and functions and operators documentation. 
 
 1. Update your copy of CockroachDB:
+
    ```
    $ cd src/github.com/cokroachdb/cockroach`
    $ git checkout master
