@@ -19,7 +19,7 @@ When you're starting a new docs project:
 2. Create a new branch: `git checkout -b "<your branch name>"`.
 3. Write.
 4. List the files you've changed: `git status`.
-5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
+5. Stage your changes for commit: `git add .` (stage all changed files) or `git add <filename>` (stage a specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
 7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
 
