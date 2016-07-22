@@ -107,3 +107,5 @@ If there have been any changes to our SQL syntax of functions, you need to regen
 5. Commit the changes, etc.
 
 ## Change a SQL Diagram
+
+Coming soon. In the meantime, you can just emulate simulate changes in [`main.go`](https://github.com/cockroachdb/docs/blob/gh-pages/generate/main.go#L168).
