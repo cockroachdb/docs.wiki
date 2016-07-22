@@ -4,6 +4,9 @@ This page contains suggested steps for common docs tasks. It is intended for int
 - [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
 - [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish)
 - [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
+- [Squash Commits]
+- [Remove Commits]
+- [
 
 ## Write
 
@@ -21,14 +24,15 @@ When you're starting a new docs project:
 
 Once you're ready to have work reviewed:
 
-1. Push your local branch to the server (first time): `git push -u origin <branch name>`.
-2. Go to the [docs repo](https://github.com/cockroachdb/docs), create a pull request with a brief description, and assign a reviewer.
-3. Edit your local branch based on feedback.
-4. Push edits to the server: `git push`.
-5. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
-6. Switch to `gh-pages`: `git checkout gh-pages`.
-7. Update `gh-pages`: `git pull`.
-8. Delete the local PR branch: `git branch -d <branch name>`.
+1. If you've made lots of little commits that aren't meaningful on their own, [squash](#squash) some of them.
+2. Push your local branch to the server (first time): `git push -u origin <branch name>`. 
+3. Go to the [docs repo](https://github.com/cockroachdb/docs), create a pull request with a brief description, and assign a reviewer.
+4. Edit your local branch based on feedback.
+5. Push edits to the server: `git push`.
+6. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
+7. Switch to `gh-pages`: `git checkout gh-pages`.
+8. Update `gh-pages`: `git pull`.
+9. Delete the local PR branch: `git branch -d <branch name>`.
 
 Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish) workflow.
 
@@ -54,14 +58,36 @@ The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Proce
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
 7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
    
-## Other Tasks
+## Squash Commits
+While working, you'll likely make lots of little commits that aren't meaningful on their own. So before opening a PR, it's friendly to squash your commits down to one or a few meaningful ones. Here's how:
 
-### Squash Commits
+1. Switch to your branch: `git checkout <branch name>`.
+2. Run: `git rebase -i gh-pages`. This will list your branch's commits in `vi`. 
+3. Press `i`.
+4. Reorder the commit lines so the commits you want to retain are at the top.
+5. For each commit that you want to squash/meld into the ones at the top, change `pick` to `s` or `squash`.
+6. Press `esc` + `:wq` + `enter`. This will save your changes and open a view of your commit messages in `vi`.
+7. Press `i`. 
+8. If necessary, update the message of each commit you're keeping.
+9. Press `esc` + `:wq` + `enter.
 
-### Remove Commits
+Note: After squashing commits, to push to an existing remote branch, you'll need to use the `--force` flag, e.g., `git push --force origin <branch name>`.
 
-### Regenerate SQL Diagrams and Function Docs
+## Remove Commits
+
+If you've somehow inherited unwanted commits from another branch, or if you simply want to remove a commit from your branch:
+
+1. Switch to your branch: `git checkout <branch name>`.
+2. Run: `git rebase -i gh-pages`. This will list your branch's commits in `vi`. 
+3. Press `i`.
+4. For each commit that you want to remove, change `pick` to `r` or `remove`.
+5. Press `esc` + `:wq` + `enter`. This will save your changes and open a view of your commit messages in `vi`.
+6. Press `i`. 
+7. If necessary, update the message of each commit you're keeping.
+8. Press `esc` + `:wq` + `enter.
+
+## Regenerate SQL Diagrams and Function Docs
 1. Get on your PR branch: `git checkout <branch name>`.
 2. Run: `make`. 
 
-### Change a SQL Diagram
+## Change a SQL Diagram
