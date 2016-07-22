@@ -60,6 +60,7 @@ The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Proce
 7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
    
 ## Squash Commits
+
 While working, you'll likely make lots of little commits that aren't meaningful on their own. So before opening a PR, it's friendly to squash your commits down to one or a few meaningful ones. Here's how:
 
 1. Switch to your branch: `git checkout <branch name>`.
@@ -88,7 +89,11 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 8. Press `esc` + `:wq` + `enter.
 
 ## Regenerate SQL Diagrams and Function Docs
-1. Get on your PR branch: `git checkout <branch name>`.
+
+If there are any changes to our SQL syntax of functions, you need to regenerate our auto-created SQL diagrams and functions and operators documentation. 
+
+1. Switch to your branch: `git checkout <branch name>`.
 2. Run: `make`. 
+3. Commit the changes, etc.
 
 ## Change a SQL Diagram
