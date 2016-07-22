@@ -20,7 +20,7 @@ When you're starting a new docs project:
 3. Write.
 4. List the files you've changed: `git status`.
 5. Stage your changes for commit: `git add .` (stage all changed files) or `git add <filename>` (stage a specific file).
-6. Commit your changes: `git commit -m "<good message describing changes>"`.
+6. Commit your changes: `git commit -m "<concise message describing changes>"`.
 7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
 
 ## Get Reviewed
@@ -58,7 +58,7 @@ The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Proce
 4. In the new release notes file, add links to docs, add **Doc Updates**, and make sure any Docs contributes are listed under **Contributors**. 
 5. Update `version` and `build_time` in `data/strings.yml`. `version`, in particular, is very important; it's used to update links to binaries, docker builds, and release notes. Both strings are also used in examples.
 6. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
-6. Commit your changes: `git commit -m "<good message describing changes>"`.
+6. Commit your changes: `git commit -m "<concise message describing changes>"`.
 7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
    
 ## Squash Commits
