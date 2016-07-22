@@ -79,7 +79,7 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 1. Switch to your branch: `git checkout <branch name>`.
 2. Run: `git rebase -i gh-pages`. This will list your branch's commits in `vi`. 
 3. Press `i`.
-4. For each commit that you want to remove, change `pick` to `r` or `remove`.
+4. For each commit that you want to remove, change `pick` to `d` or `drop`.
 5. Press `esc` + `:wq` + `enter`. This will save your changes and open a view of your commit messages in `vi`.
 6. Press `i`. 
 7. If necessary, update the message of each commit you're keeping.
