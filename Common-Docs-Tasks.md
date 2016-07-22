@@ -2,6 +2,14 @@ This page contains suggested steps for common docs tasks. It's intended for inte
 
 **Note:** With `git`, there are many ways to reach the same outcome. The `git` steps here are based on Jesse's current workflow. If there's a better/more efficient way to do something, please let him know. 
 
+- [Write](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#write)
+- [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
+- [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish)
+- [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
+- [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
+- [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
+- [Regenerate SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#regenerate-sql-diagrams-and-function-docs)
+
 ## Write
 
 When you're starting a new docs project:
