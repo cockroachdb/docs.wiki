@@ -1,6 +1,6 @@
 This page contains suggested steps for common docs tasks. It's intended for internal CockroachDB contributors working from branches in the docs repo rather than from external forks. 
 
-**Note:** With git, there are many ways to reach the same outcome. The git steps here are based on Jesse's current workflow. If there's a better/more efficient way to do something, please let him know. 
+**Note:** With `git`, there are many ways to reach the same outcome. The `git` steps here are based on Jesse's current workflow. If there's a better/more efficient way to do something, please let him know. 
 
 - [Write](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#write)
 - [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
