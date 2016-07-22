@@ -29,7 +29,7 @@ Once you're ready to have work reviewed:
 
 1. If you've made lots of little commits that aren't meaningful on their own, [squash](#squash) some of them.
 2. Push your local branch to the server (first time): `git push -u origin <branch name>`. 
-3. Go to the [docs repo](https://github.com/cockroachdb/docs), create a pull request with a brief description, and assign a reviewer.
+3. Go to the [docs repo](https://github.com/cockroachdb/docs) in the UI, create a pull request with a brief description, and assign a reviewer.
 4. Edit your local branch based on feedback.
 5. Push edits to the server: `git push`.
 6. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
