@@ -92,15 +92,15 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 
 If there have been any changes to our SQL syntax of functions, you need to regenerate our auto-created SQL diagrams and functions and operators documentation. 
 
-1. Update your copy of CockroachDB:
+1. Update your copy of the `cockroach` repo, for example:
 
    ```
-   $ cd src/github.com/cokroachdb/cockroach`
+   $ cd src/github.com/cokroachdb/cockroach
    $ git checkout master
    $ git fetch upstream
    $ git merge upstream/master
    ```
-2. Move to your copy of CockroachDB docs: `cd src/github/cockroachdb/docs`.
+2. Move to your copy of the `docs` repo, for example: `cd src/github/cockroachdb/docs`.
 3. Switch to the branch in which you want to include sql diagram and function updates: `git checkout <branch name>`.
 4. Run: `make`. 
 5. Commit the changes, etc.
