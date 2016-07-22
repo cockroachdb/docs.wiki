@@ -8,7 +8,7 @@ This page contains suggested steps for common docs tasks. It's intended for inte
 - [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
 - [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
 - [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
-- [Regenerate SQL Diagrams and Function Docs]()
+- [Regenerate SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#regenerate-sql-diagrams-and-function-docs)
 
 ## Write
 
