@@ -74,7 +74,7 @@ While working, you'll likely make lots of little commits that aren't meaningful 
 6. Press `esc` + `:wq` + `enter`. This will save your changes and open a view of your commit messages in `vi`.
 7. Press `i`. 
 8. If necessary, update the message of each commit you're keeping.
-9. Press `esc` + `:wq` + `enter.
+9. Press `esc` + `:wq` + `enter`.
 
 Note: After squashing commits, to push to an existing remote branch, you'll need to use the `--force` flag, e.g., `git push --force origin <branch name>`.
 
@@ -89,7 +89,7 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 5. Press `esc` + `:wq` + `enter`. This will save your changes and open a view of your commit messages in `vi`.
 6. Press `i`. 
 7. If necessary, update the message of each commit you're keeping.
-8. Press `esc` + `:wq` + `enter.
+8. Press `esc` + `:wq` + `enter`.
 
 ## Regenerate SQL Diagrams and Function Docs
 
