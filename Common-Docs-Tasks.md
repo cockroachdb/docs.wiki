@@ -4,9 +4,8 @@ This page contains suggested steps for common docs tasks. It is intended for int
 - [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
 - [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish)
 - [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
-- [Squash Commits]
-- [Remove Commits]
-- [
+- [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
+- [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
 
 ## Write
 
