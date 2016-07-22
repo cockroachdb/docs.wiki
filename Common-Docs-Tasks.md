@@ -15,7 +15,7 @@ This page contains suggested steps for common docs tasks. It's intended for inte
 
 When you're starting a new docs project:
 
-1. Switch to `gh-pages`: `git checkout gh-pages`. This helps to prevent your new branch from inheriting commits from another branch. If that happens, though, you can always remove them.
+1. Switch to `gh-pages`: `git checkout gh-pages`. This helps to prevent your new branch from inheriting commits from another branch. If that happens, though, you can always [remove](#remove-commits) them.
 2. Create a new branch: `git checkout -b "<your branch name>"`.
 3. Write.
 4. List the files you've changed: `git status`.
