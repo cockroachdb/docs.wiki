@@ -9,10 +9,10 @@ This page contains suggested steps for common docs tasks. It is intended for int
 
 When you're starting a new docs project:
 
-1. Switch to `gh-pages`: `git checkout gh-pages`.
+1. Switch to `gh-pages`: `git checkout gh-pages`. This helps to prevent your new branch from inheriting commits from another branch. If that happens, though, you can always remove them.
 2. Create a new branch: `git checkout -b "<your branch name>"`.
 3. Write.
-4. See the files you've modified: `git status`.
+4. List the files you've changed: `git status`.
 5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
 7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
@@ -45,11 +45,12 @@ Once you've merged your changes with `gh-pages`, use TeamCity to push a new vers
 
 The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#documentation) covers all aspects of the release notes process. Basically, Ben or another dev drafts the release notes and opens a docs PR. Once that's been merged:
 
-1. Update your local `gh-pages`: `git pull`.
-2. Create a new branch: `git checkout -b "release-note-updates"`.
-3. In the new release notes file, add links to docs, add **Doc Updates**, and make sure any Docs contributes are listed under **Contributors**. 
-4. Make sure `version` and `build_time` in `data/strings.yml` are up-to-date.
-5. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
+1. Switch to `gh-pages`: `git checkout gh-pages`.
+2. Update `gh-pages`: `git pull`.
+3. Create a new branch: `git checkout -b "release-note-updates"`.
+4. In the new release notes file, add links to docs, add **Doc Updates**, and make sure any Docs contributes are listed under **Contributors**. 
+5. Update `version` and `build_time` in `data/strings.yml`. `version`, in particular, is very important; it's used to update links to binaries, docker builds, and release notes. Both strings are also used in examples.
+6. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
 6. Commit your changes: `git commit -m "<good message describing changes>"`.
 7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
    
