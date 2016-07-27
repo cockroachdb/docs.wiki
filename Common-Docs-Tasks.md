@@ -93,7 +93,7 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 
 ## Regenerate SQL Diagrams and Function Docs
 
-If there have been any changes to our SQL syntax of functions, you need to regenerate our auto-created [SQL diagrams](https://github.com/cockroachdb/docs/tree/gh-pages/_includes/sql/diagrams) and [functions and operators](https://github.com/cockroachdb/docs/tree/gh-pages/_includes/sql) documentation. 
+If there have been any changes to our SQL syntax of functions, you need to regenerate our [SQL diagrams](https://github.com/cockroachdb/docs/tree/gh-pages/_includes/sql/diagrams) and [functions and operators](https://github.com/cockroachdb/docs/tree/gh-pages/_includes/sql) documentation. 
 
 1. Update your copy of the `cockroach` repo, for example:
 
