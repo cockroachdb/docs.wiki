@@ -46,7 +46,7 @@ Once you've merged your changes with `gh-pages`, use TeamCity to push a new vers
 
 1. Go to [teamcity.cockroachdb.com](https://teamcity.cockroachdb.com).
 2. If it's your first time in TeamCity, click **Configure Visible Projects** in the upper right and move **Internal** from **Hidden projects** to **Visible projects**.
-3. Under **Internal > Docs > Production Docs**, click **Run**. Make sure you click the **Run** that's to the right of "pending" list. This runs `gh-pages` through Jekyll and syncs the output to the `\docs` directory on dreamhost. 
+3. Under **Internal > Docs > Production Docs**, click **Run**. Make sure you click the **Run** that's to the right of the "pending" list. This runs `gh-pages` through Jekyll and syncs the output to the `\docs` directory on dreamhost. 
 4. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
 
 ## Release Notes
