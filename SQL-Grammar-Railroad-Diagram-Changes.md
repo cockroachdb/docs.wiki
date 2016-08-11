@@ -32,7 +32,7 @@ This block contains all of the modifications we make to the default railroad dia
 
 3. Generate diagrams based on your changes
     ~~~
-    cd path/to/docs/generate
+    cd path/to/docs
     ~~~
     ~~~
     make
