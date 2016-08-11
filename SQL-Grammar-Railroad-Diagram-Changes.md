@@ -3,9 +3,9 @@ To modify the railroad diagram, you must already have:
 
 1. [Built CockroachDB from source](https://www.cockroachlabs.com/docs/install-cockroachdb.html).
 2. Your `docs` directory must be part of your `$GOPATH`. The easiest way to do this is to add a symlink to the docs directory in your `$GOPATH`:
-    ~~~
-    ln -s /path/to/docs $GOPATH/src/github.com/cockroachdb
-    ~~~
+~~~
+ln -s /path/to/docs $GOPATH/src/github.com/cockroachdb
+~~~
 
 ## Structure
 The railroad diagrams are handled in `docs/generate/main.go` in the block beginning `specs := []stmtSpec`.
