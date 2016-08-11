@@ -115,7 +115,7 @@ To make our SQL diagrams more usable and intuitive, you can:
 - Rename parameters and unlink them so they don't point to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 - Inline parameters so users don't have to go to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 
-For now, to learn how to make such changes, see [`main.go`](https://github.com/cockroachdb/docs/blob/gh-pages/generate/main.go#L168).
+For info about making those changes, see [SQL Grammar Railroad Diagram Changes](https://github.com/cockroachdb/docs/wiki/SQL-Grammar-Railroad-Diagram-Changes)
 
 ## Add Search Synonyms
 
