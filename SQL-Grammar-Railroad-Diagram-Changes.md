@@ -1,0 +1,70 @@
+## Setup
+To modify the railroad diagram, you must already have:
+
+1. [Built CockroachDB from source](https://www.cockroachlabs.com/docs/install-cockroachdb.html)
+2. Your `docs` directory must be part of your `$GOPATH`. The easiest way to do this is to add a symlink to the docs directory in your `$GOPATH`:
+~~~
+ln -s /path/to/docs $GOPATH/src/github.com/cockroachdb
+~~~
+
+## Structure
+The railroad diagrams are handled in `docs/generate/main.go` in the block beginning `specs := []stmtSpec`.
+
+This block contains all of the modifications we make to the default railroad diagrams. Each of these changes are structured using these functions:
+
+| Function | Description |
+|-----------|-------------|
+| `name`	| The name of the .html file you want to generate (if the name ends in `_stmt`, the generate .html file's name will not include `_stmt`).<br><br>If you simply want to generate an HTML file to include in a doc, this is the only element you need to include. <br><br>__Example__: `{name: "column_def"}` doesn't change the way `column_def` displays, but does generate `column_def.html` which you can include in documentation. |
+| `stmt` | Generate a new expression of the grammar using an existing grammar element as its base.You'll also want to use this with `match`, `inline`, or `replace`.<br><br>If you only want to change an existing element's display, don't use this.<br><br>__Example__: `{name: "drop_database", stmt: "drop_stmt"...` creates a new file, `drop_database.html` that uses `drop_stmt` as its base. |
+| `match`	|  _(Used in conjunction with `stmt`)_ Choose which section of the element in `stmt` you want to use, selected using regex.<br><br>__Example__: `{name: "drop_database", stmt: "drop_stmt", match: regexp.MustCompile("'DROP' 'DATABASE'")}` creates a new file, `drop_database.html` that uses `drop_stmt` as its base, but selects only the path the `drop_stmt` that goes through the path that includes `DROP` and then `DATABASE`. |
+|`inline`	| A comma-separated list of the name of element whose content (instead of name) you want to display in the railroad diagram; to burrow down levels, simply put the elements together in the list.<br><br>__Example__: `inline: []string{"alter_table_cmds", "alter_table_cmd"}` first surfaces the content of `alter_table_cmds`, which is `alter_table_cmd`, which then also has its contents surfaced. |
+| `replace` | A list of elements whose names you want to change from what displays in the grammar to something else; the names you change them to must also be `unlinked`.<br><br>__Example__:  `replace: map[string]string{"'SCONST'": "encoding"}` changes the string `SCONST` to `encoding`.  |
+| `unlink` | A list of elements you've renamed with `replace`, which must have their links to the SQL grammar removed (because those elements do not actually exist in the grammar itself).<br><br>__Example__:  `unlink: []string{"name", "encoding"}`|
+
+## Making Changes
+
+Before making any changes to the file, start a new branch:
+~~~
+git branch -b new-diagram
+~~~
+
+Make changes to the file.
+
+Generate diagrams based on your changes
+~~~
+cd path/to/docs/generate
+make
+~~~
+
+This will take a while to generate everything you need. It shouldn't produce any errors. If it does, contact a dev who's familiar with the tool (Matt Jibson at the time of writing).
+
+If you're generating a new diagram, this will generate the `.html` file you need. You'll then be able to go into the `.md `file you want to use it and add it with a line of code that looks like:
+~~~
+{% include sql/diagrams/diagram.html %}
+~~~
+
+Using Jekyll, check to make sure your changes look like you expect and everything's copacetic.
+
+Now go ahead push your branch up to GitHub and create a pull request.
+
+## Examples
+
+### Inlining grammar elements
+ 
+By default, the Railroad diagrams show only the top-level of the grammar element, which is usually its name, but can also be keywords. However, you can surface the contents of elements instead of simply displaying their names.
+
+For an example, let's look at [execute_stmt](https://www.cockroachlabs.com/docs/sql-grammar.html#execute_stmt) As of the time of writing, it contains 3 items:
+ 
+__`EXECUTE`__ [`name`](https://www.cockroachlabs.com/docs/sql-grammar.html#name) [`execute_param_clause`](https://www.cockroachlabs.com/docs/sql-grammar.html#execute_param_clause)
+ 
+`EXECUTE` is a keyword (hence all caps), but the other two are elements of the grammar which only display their names.
+ 
+ Let's say that we actually want to show the _stuff_ that belongs to [`execute_param_clause`](https://www.cockroachlabs.com/docs/sql-grammar.html#execute_param_clause) –– we can do that with the `inline` parameter.
+ 
+` {name: "execute_stmt", inline: []string{"execute_param_clause"}}`
+
+However, looking at what's inside of it, it's not enormously useful (just [`expr_list`](https://www.cockroachlabs.com/docs/sql-grammar.html#expr_list)), so we also want to surface its content:
+
+` {name: "execute_stmt", inline: []string{"execute_param_clause", "expr_list"}}`
+
+At this point we're showing that the execute_param_clause as an optional, parenthesis-enclosed list of `a_expr`s. However, `a_expr` is a pretty knotted and unwieldily beast, so we'd probably elect to stop burrowing at that point.
