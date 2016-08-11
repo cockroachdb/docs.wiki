@@ -1,7 +1,7 @@
 ## Setup
 To modify the railroad diagram, you must already have:
 
-1. [Built CockroachDB from source](https://www.cockroachlabs.com/docs/install-cockroachdb.html)
+1. [Built CockroachDB from source](https://www.cockroachlabs.com/docs/install-cockroachdb.html).
 2. Your `docs` directory must be part of your `$GOPATH`. The easiest way to do this is to add a symlink to the docs directory in your `$GOPATH`:
 ~~~
 ln -s /path/to/docs $GOPATH/src/github.com/cockroachdb
@@ -23,29 +23,31 @@ This block contains all of the modifications we make to the default railroad dia
 
 ## Making Changes
 
-Before making any changes to the file, start a new branch:
-~~~
-git branch -b new-diagram
-~~~
+1. Before making any changes to the file, start a new branch:
+    ~~~
+    git branch -b new-diagram
+    ~~~
 
-Make changes to the file.
+2.  Make changes to `main.go`.
 
-Generate diagrams based on your changes
-~~~
-cd path/to/docs/generate
-make
-~~~
+3. Generate diagrams based on your changes
+    ~~~
+    cd path/to/docs/generate
+    ~~~
+    ~~~
+    make
+    ~~~
 
-This will take a while to generate everything you need. It shouldn't produce any errors. If it does, contact a dev who's familiar with the tool (Matt Jibson at the time of writing).
+    This will take a while to generate everything you need. It shouldn't produce any errors. If it does, contact a dev who's familiar with the tool (Matt Jibson at the time of writing).
 
-If you're generating a new diagram, this will generate the `.html` file you need. You'll then be able to go into the `.md `file you want to use it and add it with a line of code that looks like:
-~~~
-{% include sql/diagrams/diagram.html %}
-~~~
+    If you're generating a new diagram, this will generate the `.html` file you need. You'll then be able to go into the `.md `file you want to use it and add it with a line of code that looks like:
+    ~~~
+    {% include sql/diagrams/diagram.html %}
+    ~~~
 
-Using Jekyll, check to make sure your changes look like you expect and everything's copacetic.
+4. Using Jekyll, check to make sure your changes look like you expect and everything's copacetic.
 
-Now go ahead push your branch up to GitHub and create a pull request.
+5. Now go ahead push your branch up to GitHub and create a pull request.
 
 ## Examples
 
