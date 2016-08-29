@@ -13,4 +13,4 @@ See [CONTRIBUTING.md](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBU
 - [Regenerate SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#regenerate-sql-diagrams-and-function-docs)
 - [Change a SQL Diagram](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#change-a-sql-diagram)
 - [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
-
+- [CSS Changes](https://github.com/cockroachdb/docs/wiki/CSS-Changes)
