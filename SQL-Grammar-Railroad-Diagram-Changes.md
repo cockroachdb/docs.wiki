@@ -21,6 +21,39 @@ This block contains all of the modifications we make to the default railroad dia
 | `replace` | A list of elements whose names you want to change from what displays in the grammar to something else; the names you change them to must also be `unlinked`.<br><br>__Example__:  `replace: map[string]string{"'SCONST'": "encoding"}` changes the string `SCONST` to `encoding`.  |
 | `unlink` | A list of elements you've renamed with `replace`, which must have their links to the SQL grammar removed (because those elements do not actually exist in the grammar itself).<br><br>__Example__:  `unlink: []string{"name", "encoding"}`|
 
+#### Help Determining Text for Replaces
+
+You can print the railroad diagram's BNF text (which is what your `replace` statements execute on`), by printing some of the output to a file. In `main.go`, change the following block:
+
+~~~ go
+if err != nil {
+  log.Fatal(err)
+  }
+  for from, to := range s.replace {
+  g = bytes.Replace(g, []byte(from), []byte(to), -1)
+} 
+~~~
+
+to:
+
+~~~ go
+if err != nil {
+  log.Fatal(err)
+  }
+  fmt.Println(s.name, string(g))
+  for from, to := range s.replace {
+  g = bytes.Replace(g, []byte(from), []byte(to), -1)
+} 
+~~~
+
+After making that change, run:
+
+~~~ shell
+make > railroad.txt
+~~~
+
+The generated file will contain the text you need to do the find/replace on. I recommend placing it in [Regexr](http://www.regexr.com/) and working from there.
+
 ## Making Changes
 
 1. Before making any changes to the file, start a new branch:
