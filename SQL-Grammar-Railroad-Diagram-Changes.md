@@ -54,6 +54,8 @@ make > railroad.txt
 
 The generated file will contain the text you need to do the find/replace on. I recommend placing it in [Regexr](http://www.regexr.com/) and working from there.
 
+Once you're done working, make sure to remove the `fmt.Println(s.name, string(g))` line.
+
 ## Making Changes
 
 1. Before making any changes to the file, start a new branch:
