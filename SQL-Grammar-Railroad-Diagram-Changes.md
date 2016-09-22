@@ -23,7 +23,7 @@ This block contains all of the modifications we make to the default railroad dia
 
 #### Help Determining Text for Replaces
 
-You can print the railroad diagram's BNF text (which is what your `replace` statements execute on`), by printing some of the output to a file. In `main.go`, change the following block:
+You can print the railroad diagram's BNF text (which is what your `replace` statements execute on), by printing some of the output to a file. In `main.go`, change the following block:
 
 ~~~ go
 if err != nil {
