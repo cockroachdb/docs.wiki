@@ -1,8 +1,6 @@
-# Docs Onboarding
-
 So you’ve just started as a tech writer at Cockroach Labs. Here’s how to get started. 
 
-## Initial Setup
+# Initial Setup
 
 This section helps you set up the tools you'll need to write the docs and use CockroachDB. 
 
