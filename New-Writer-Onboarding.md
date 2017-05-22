@@ -58,7 +58,7 @@ This section helps you set up the tools you'll need to write the docs and use Co
    ```
    All files for the docs site live in this [`cockroachdb/docs`](https://github.com/cockroachdb/docs) GitHub repository. Most of the files we write are in the Markdown format. We then use Jekyll, a static website generator, to transform the Markdown and other files into HTML.
 
-## Start Learning
+# Start Learning
 
 Once your tools are set up:
 
