@@ -1,5 +1,8 @@
 So you’ve just started as a tech writer at Cockroach Labs. Here’s how to get started. 
 
+- [Initial Setup](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#initial-setup)
+- [Start Learning](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#start-learning)
+
 # Initial Setup
 
 This section helps you set up the tools you'll need to write the docs and use CockroachDB. 
