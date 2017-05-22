@@ -1,7 +1,8 @@
 So you’ve just started as a tech writer at Cockroach Labs. Here’s how to get started. 
 
 - [Initial Setup](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#initial-setup)
-- [Start Learning](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#start-learning)
+- [Start Learning About Docs](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#start-learning-about-docs)
+- [Start Learning About CockroachDB](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#start-learning-about-cockroachdb)
 
 # Initial Setup
 
@@ -58,7 +59,7 @@ This section helps you set up the tools you'll need to write the docs and use Co
    ```
    All files for the docs site live in this [`cockroachdb/docs`](https://github.com/cockroachdb/docs) GitHub repository. Most of the files we write are in the Markdown format. We then use Jekyll, a static website generator, to transform the Markdown and other files into HTML.
 
-# Start Learning
+# Start Learning About Docs
 
 Once your tools are set up:
 
@@ -66,3 +67,13 @@ Once your tools are set up:
 2. Start learning about the [docs structure](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBUTING.md#docs-structure).
 3. Start learning about basic [docs style guidelines](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBUTING.md#style-guide).
 4. Get familiar with common [docs workflows](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks).
+
+## Start Learning About CockroachDB
+
+There are many ways to starting learn about the database. Here are a few starting points:
+
+1. Work through the [Get Started](https://www.cockroachlabs.com/docs/install-cockroachdb.html) section of our docs. Try to complete every tutorial, noting where you have trouble/questions. Talk to Jesse, Sean, or a CockroachDB dev.
+2. Watch some [tech talk recordings](https://www.cockroachlabs.com/community/tech-talks/).
+3. Read the original [design document](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md). We'll eventually add more digestible descriptions of CockroachDB architecture and processes to our docs site, but for now, this document is the best overall conceptual reference. 
+4. Read some [blog posts](https://www.cockroachlabs.com/blog/).
+5. Chat with CockroachDB devs in our external [Gitter channel](https://gitter.im/cockroachdb/cockroach) or on our internal Slack channels.
