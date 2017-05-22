@@ -16,51 +16,41 @@ This page provides instructions for common docs tasks. It's intended for interna
 
 When you're starting a new docs project:
 
-1. Switch to `gh-pages`: `git checkout gh-pages`. This helps to prevent your new branch from inheriting commits from another branch. If that happens, though, you can always [remove](#remove-commits) them.
-2. Create a new branch: `git checkout -b "<your branch name>"`.
-3. Write.
-4. List the files you've changed: `git status`.
-5. Stage your changes for commit: `git add .` (stage all changed files) or `git add <filename>` (stage a specific file).
-6. Commit your changes: `git commit -m "<concise message describing changes>"`.
-7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
+1. Move to your copy of the docs repo: `cd src/github/cockroachdb/docs`.
+1. Make sure you're on the `gh-pages` branch: `git checkout gh-pages`. 
+
+   This helps to prevent your new branch from inheriting commits from another branch. If that happens, though, you can always [remove](#remove-commits) them.
+1. Get any recent updates to `gh-pages`: `git pull`.
+1. Create a new branch: `git checkout -b "<your branch name>"`.
+1. Write/edit markdown files in your text editor.
+1. Check the files you've changed: `git status`.
+1. Stage your changes for commit: `git add .` (stage all changed files) or `git add <filename>` (stage a specific file).
+1. Commit your changes: `git commit -m "<concise message describing changes>"`.
+1. If you've made lots of little commits that aren't meaningful on their own, [squash](#squash) some of them.
+1. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
 
 ## Get Reviewed
 
 Once you're ready to have work reviewed:
 
-1. If you've made lots of little commits that aren't meaningful on their own, [squash](#squash) some of them.
-2. Push your local branch to the server (first time): `git push -u origin <branch name>`. 
-3. Go to the [docs repo](https://github.com/cockroachdb/docs) in the UI, create a pull request with a brief description, and assign a reviewer.
-4. Edit your local branch based on feedback.
-5. Push edits to the server: `git push`.
-6. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
-7. Switch to `gh-pages`: `git checkout gh-pages`.
-8. Update `gh-pages`: `git pull`.
-9. Delete the local PR branch: `git branch -d <branch name>`.
+1. Push your local branch to the server (first time): `git push -u origin <branch name>`. 
+1. Go to the [docs repo](https://github.com/cockroachdb/docs) in the UI, create a pull request with a brief description, and assign a reviewer.
 
-Once you've merged with `gh-pages`, TeamCity runs the files through Jekyll and syncs the output to [cockroachlabs.com/testdocs](https://cockroachlabs.com/testdocs). It's a good idea to check that everything looks good there before moving on to the [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish) workflow.
+   TeamCity runs the PR through Jekyll, syncs the output to an S3 test environment, and posts a link to the test docs as a comment in the PR. It's a good idea to check that everything looks good there before moving on.
+1. Edit your local branch based on feedback.
+1. Push edits to the server: `git push`.
+1. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
+1. Switch to `gh-pages`: `git checkout gh-pages`.
+1. Update `gh-pages`: `git pull`.
+1. Delete the local PR branch: `git branch -d <branch name>`.
 
 ## Publish
 
-Once you've merged your changes with `gh-pages`, use TeamCity to push a new version to `cockroachlabs.com/docs`:
-
-1. Go to [teamcity.cockroachdb.com](https://teamcity.cockroachdb.com).
-2. If it's your first time in TeamCity, click **Configure Visible Projects** in the upper right and move **Internal** from **Hidden projects** to **Visible projects**.
-3. Under **Internal > Docs > Production Docs**, click **Run**. Make sure you click the **Run** that's to the right of the "pending" list. This runs `gh-pages` through Jekyll and syncs the output to the `\docs` directory on dreamhost. 
-4. Go to [cockroachlabs.com/docs](https://cockroachlabs.com/docs) and make sure all's well.
+When you merge a PR, the changes are automatically published to our GitHub Pages account. This workflow will soon change, however, due to the need to support multiple versions of the documentation. More details coming soon. 
 
 ## Release Notes
 
-The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#documentation) covers all aspects of the release notes process. Basically, Ben or another dev drafts the release notes and opens a docs PR. Once that's been merged:
-
-1. Switch to `gh-pages`: `git checkout gh-pages`.
-2. Update `gh-pages`: `git pull`.
-3. Create a new branch: `git checkout -b "release-note-updates"`.
-4. In the new release notes file, add links to docs, add **Doc Updates**, and make sure any Docs contributes are listed under **Contributors**. 
-5. Update `version` and `build_time` in `data/strings.yml`. `version`, in particular, is very important; it's used to update links to binaries, docker builds, and release notes. Both strings are also used in examples.
-6. Stage your changes for commit: `git add .` (stage all modified files) or `git add <filename>` (stage specific file).
-6. Commit your changes: `git commit -m "<concise message describing changes>"`.
-7. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
+The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#documentation) covers all aspects of the release notes process. Basically, Ben or another dev drafts the release notes and opens a docs PR. Someone on docs then takes it over, adds links and doc updates, and regenerates sql diagrams and function docs. Once all looks good, and binaries are ready, we merge the PR.
    
 ## Squash Commits
 
