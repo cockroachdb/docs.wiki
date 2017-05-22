@@ -54,3 +54,12 @@ This section helps you set up the tools you'll need to write the docs and use Co
    $ go get -d github.com/cockroachdb/cockroach
    ```
    All files for the docs site live in this [`cockroachdb/docs`](https://github.com/cockroachdb/docs) GitHub repository. Most of the files we write are in the Markdown format. We then use Jekyll, a static website generator, to transform the Markdown and other files into HTML.
+
+## Start Learning
+
+Once your tools are set up:
+
+1. Open the docs repo in your text editor (`src/github.com/cockroachdb/docs`).
+2. Start learning about the [docs structure](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBUTING.md#docs-structure).
+3. Start learning about basic [docs style guidelines](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBUTING.md#style-guide).
+4. Get familiar with common [docs workflows](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks).
