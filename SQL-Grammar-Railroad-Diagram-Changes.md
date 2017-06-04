@@ -20,7 +20,7 @@ This block contains all of the modifications we make to the default railroad dia
 |`inline`	| A comma-separated list of the name of element whose content (instead of name) you want to display in the railroad diagram; to burrow down levels, simply put the elements together in the list.<br><br>__Example__: `inline: []string{"alter_table_cmds", "alter_table_cmd"}` first surfaces the content of `alter_table_cmds`, which is `alter_table_cmd`, which then also has its contents surfaced. |
 | `replace` | A list of elements whose names you want to change from what displays in the grammar to something else; the names you change them to must also be `unlinked`.<br><br>__Example__:  `replace: map[string]string{"'SCONST'": "encoding"}` changes the string `SCONST` to `encoding`.  |
 | `unlink` | A list of elements you've renamed with `replace`, which must have their links to the SQL grammar removed (because those elements do not actually exist in the grammar itself).<br><br>__Example__:  `unlink: []string{"name", "encoding"}`|
-| `nosplit` | Can prevent [what appears to be infinite recursion](https://cloud.githubusercontent.com/assets/882976/26740446/92f17ea6-47a3-11e7-9e37-90379d75c9cb.png) when many elements have been `inline`d. *Important:* `match` and `exclude` will be ignored if `nosplit` is specified.<br><br>__Example__: `nosplit: true` |
+| `nosplit` | Can prevent [what appears to be infinite recursion](https://cloud.githubusercontent.com/assets/882976/26740446/92f17ea6-47a3-11e7-9e37-90379d75c9cb.png) when many elements have been `inline`d. **Important:** `match` and `exclude` will be ignored if `nosplit` is specified.<br><br>__Example__: `nosplit: true` |
 
 #### Help Determining Text for Replaces
 
