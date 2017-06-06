@@ -65,8 +65,8 @@ This section helps you set up the tools you'll need to write the docs and use Co
 Once your tools are set up:
 
 1. Open the docs repo in your text editor (`src/github.com/cockroachdb/docs`).
-1. Start learning about the [docs structure](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBUTING.md#docs-structure).
-1. Start learning about basic [docs style guidelines](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBUTING.md#style-guide).
+1. Start learning about the [docs structure](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md#docs-structure).
+1. Start learning about basic [docs style guidelines](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md#style-guide).
 1. Get familiar with common [docs workflows](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks).
 
 # Learn About CockroachDB
