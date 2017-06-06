@@ -17,10 +17,10 @@ This page provides instructions for common docs tasks. It's intended for interna
 When you're starting a new docs project:
 
 1. Move to your copy of the docs repo: `cd src/github/cockroachdb/docs`.
-1. Make sure you're on the `gh-pages` branch: `git checkout gh-pages`. 
+1. Make sure you're on the `master` branch: `git checkout master`. 
 
    This helps to prevent your new branch from inheriting commits from another branch. If that happens, though, you can always [remove](#remove-commits) them.
-1. Get any recent updates to `gh-pages`: `git pull`.
+1. Get any recent updates to `master`: `git pull`.
 1. Create a new branch: `git checkout -b "<your branch name>"`.
 1. Write/edit markdown files in your text editor.
 1. Check the files you've changed: `git status`.
@@ -40,8 +40,8 @@ Once you're ready to have work reviewed:
 1. Edit your local branch based on feedback.
 1. Push edits to the server: `git push`.
 1. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
-1. Switch to `gh-pages`: `git checkout gh-pages`.
-1. Update `gh-pages`: `git pull`.
+1. Switch to `master`: `git checkout master`.
+1. Update `master`: `git pull`.
 1. Delete the local PR branch: `git branch -d <branch name>`.
 
 ## Publish
@@ -57,7 +57,7 @@ The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Proce
 While working, you'll likely make lots of little commits that aren't meaningful on their own. So before opening a PR, it's friendly to squash your commits down to one or a few meaningful ones. Here's how:
 
 1. Switch to your branch: `git checkout <branch name>`.
-2. Run: `git rebase -i gh-pages`. This will list your branch's commits in `vi`. 
+2. Run: `git rebase -i master`. This will list your branch's commits in `vi`. 
 3. Press `i`.
 4. Reorder the commit lines so the commits you want to retain are at the top.
 5. For each commit that you want to squash/meld into the ones at the top, change `pick` to `s` or `squash`.
@@ -73,7 +73,7 @@ Note: After squashing commits, to push to an existing remote branch, you'll need
 If you've somehow inherited unwanted commits from another branch, or if you simply want to remove a commit from your branch:
 
 1. Switch to your branch: `git checkout <branch name>`.
-2. Run: `git rebase -i gh-pages`. This will list your branch's commits in `vi`. 
+2. Run: `git rebase -i master`. This will list your branch's commits in `vi`. 
 3. Press `i`.
 4. For each commit that you want to remove, change `pick` to `d` or `drop`.
 5. Press `esc` + `:wq` + `enter`. This will save your changes and open a view of your commit messages in `vi`.
@@ -83,7 +83,7 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 
 ## Regenerate SQL Diagrams and Function Docs
 
-If there have been any changes to our SQL syntax of functions, you need to regenerate our [SQL diagrams](https://github.com/cockroachdb/docs/tree/gh-pages/_includes/sql/diagrams) and [functions and operators](https://github.com/cockroachdb/docs/tree/gh-pages/_includes/sql) documentation. 
+If there have been any changes to our SQL syntax of functions, you need to regenerate our [SQL diagrams](https://github.com/cockroachdb/docs/tree/master/_includes/sql/diagrams) and [functions and operators](https://github.com/cockroachdb/docs/tree/master/_includes/sql) documentation. 
 
 1. Update your copy of the `cockroach` repo, for example:
 
