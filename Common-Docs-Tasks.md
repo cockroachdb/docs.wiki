@@ -34,19 +34,21 @@ When you're starting a new docs project:
 Once you're ready to have work reviewed:
 
 1. Push your local branch to the server (first time): `git push -u origin <branch name>`. 
-1. Go to the [docs repo](https://github.com/cockroachdb/docs) in the UI, create a pull request with a brief description, and assign a reviewer.
+1. Go to the [docs repo](https://github.com/cockroachdb/docs) in the UI, create a pull request with a brief description.
 
    TeamCity runs the PR through Jekyll, syncs the output to an S3 test environment, and posts a link to the test docs as a comment in the PR. It's a good idea to check that everything looks good there before moving on.
+1. In the PR, assign your initial reviewer, generally the CockroachDB engineer responsible for, or knowledgable about, the product area you're documenting.
 1. Edit your local branch based on feedback.
-1. Push edits to the server: `git push`.
-1. Once you get LGTM from the reviewer, merge the PR and delete the remote branch.
+1. Push edits to the server: `git push origin <branch name>`.
+1. In the PR, assign someone from Docs to do a language/structure review. For new features, it's a good idea to assign someone from Product as well. 
+1. Once you get LGTM from the reviewers, merge the PR and delete the remote branch.
 1. Switch to `master`: `git checkout master`.
 1. Update `master`: `git pull`.
 1. Delete the local PR branch: `git branch -d <branch name>`.
 
 ## Publish
 
-When you merge a PR, the changes are automatically published to our GitHub Pages account. This workflow will soon change, however, due to the need to support multiple versions of the documentation. More details coming soon. 
+When you merge a PR, the changes are automatically published to our GitHub Pages account. 
 
 ## Release Notes
 
