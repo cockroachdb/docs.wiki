@@ -109,6 +109,22 @@ To make our SQL diagrams more usable and intuitive, you can:
 
 For info about making those changes, see [SQL Grammar Railroad Diagram Changes](https://github.com/cockroachdb/docs/wiki/SQL-Grammar-Railroad-Diagram-Changes)
 
+## Regenerate Recent Blog Posts
+
+On our docs homepage, the **Recent Blog Posts** section lists the 5 most recent posts. Thanks to Nikhil, we now have an automated way to update the list, which we should do probably once per week.
+
+1. Move to your copy of the docs repo: `cd src/github/cockroachdb/docs`.
+1. Make sure you're on the `master` branch: `git checkout master`. 
+
+   This helps to prevent your new branch from inheriting commits from another branch. If that happens, though, you can always [remove](#remove-commits) them.
+1. Get any recent updates to `master`: `git pull`.
+1. Create a new branch: `git checkout -b "recent-blog-posts"`.
+1. Run `rake blog_posts`.
+1. Check the files you've changed: `git status`. The only changed file should be `_data/blog_posts.xml`.
+1. Stage your changes for commit: `git add .`.
+1. Commit your changes: `git commit -m "Update links to recent blog posts"`.
+1. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
+
 ## Add Search Synonyms
 
 TBD
