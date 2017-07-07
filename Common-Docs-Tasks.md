@@ -10,6 +10,7 @@ This page provides instructions for common docs tasks. It's intended for interna
 - [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
 - [Regenerate SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#regenerate-sql-diagrams-and-function-docs)
 - [Change a SQL Diagram](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#change-a-sql-diagram)
+- [Update Links to Recent Blog Posts](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#update-links-to-recent-blog-posts)
 - [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
 
 ## Start Writing
@@ -109,7 +110,7 @@ To make our SQL diagrams more usable and intuitive, you can:
 
 For info about making those changes, see [SQL Grammar Railroad Diagram Changes](https://github.com/cockroachdb/docs/wiki/SQL-Grammar-Railroad-Diagram-Changes)
 
-## Regenerate Recent Blog Posts
+## Update Links to Recent Blog Posts
 
 On our docs homepage, the **Recent Blog Posts** section lists the 5 most recent posts. Thanks to Nikhil, we now have an automated way to update the list, which we should do probably once per week.
 
