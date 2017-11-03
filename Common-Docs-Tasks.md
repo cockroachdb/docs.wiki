@@ -53,7 +53,7 @@ When you merge a PR, the changes are automatically published to our GitHub Pages
 
 ## Release Notes
 
-The [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#documentation) covers all aspects of the release notes process. Basically, Ben or another dev drafts the release notes and opens a docs PR. Someone on docs then takes it over, adds links and doc updates, and regenerates sql diagrams and function docs. Once all looks good, and binaries are ready, we merge the PR.
+See the [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#update-docs).
    
 ## Squash Commits
 
@@ -109,22 +109,6 @@ To make our SQL diagrams more usable and intuitive, you can:
 - Inline parameters so users don't have to go to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 
 For info about making those changes, see [SQL Grammar Railroad Diagram Changes](https://github.com/cockroachdb/docs/wiki/SQL-Grammar-Railroad-Diagram-Changes)
-
-## Update Links to Recent Blog Posts
-
-On our docs homepage, the **Recent Blog Posts** section lists the 5 most recent posts. Thanks to Nikhil, we now have an automated way to update the list, which we should do probably once per week.
-
-1. Move to your copy of the docs repo: `cd src/github/cockroachdb/docs`.
-1. Make sure you're on the `master` branch: `git checkout master`. 
-
-   This helps to prevent your new branch from inheriting commits from another branch. If that happens, though, you can always [remove](#remove-commits) them.
-1. Get any recent updates to `master`: `git pull`.
-1. Create a new branch: `git checkout -b "recent-blog-posts"`.
-1. Run `rake blog_posts`.
-1. Check the files you've changed: `git status`. The only changed file should be `_data/blog_posts.xml`.
-1. Stage your changes for commit: `git add .`.
-1. Commit your changes: `git commit -m "Update links to recent blog posts"`.
-1. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
 
 ## Add Search Synonyms
 
