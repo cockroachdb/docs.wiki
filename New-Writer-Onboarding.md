@@ -68,18 +68,3 @@ Once your tools are set up:
 1. Start learning about the [docs structure](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md#docs-structure).
 1. Start learning about basic [docs style guidelines](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md#style-guide).
 1. Get familiar with common [docs workflows](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks).
-
-# Learn About CockroachDB
-
-There are many ways to starting learn about the database. Here are a few starting points:
-
-1. Work through the [Get Started](https://www.cockroachlabs.com/docs/install-cockroachdb.html) section of our docs. 
-
-   Try to complete every tutorial, noting where you have trouble/questions. Talk to Jesse, Sean, or a CockroachDB dev.
-1. Read more of the docs.
-1. Watch some [tech talk recordings](https://www.cockroachlabs.com/community/tech-talks/).
-1. Read the original [design document](https://github.com/cockroachdb/cockroach/blob/master/docs/design.md). 
-
-   We'll eventually add more digestible descriptions of CockroachDB architecture and processes to our docs site, but for now, this document is the best overall conceptual reference. 
-1. Read some [blog posts](https://www.cockroachlabs.com/blog/).
-1. Chat with CockroachDB devs in our external [Gitter channel](https://gitter.im/cockroachdb/cockroach) or on our internal Slack channels.
