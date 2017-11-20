@@ -1,12 +1,4 @@
-So you’ve just started as a tech writer at Cockroach Labs. Here’s how to get started. 
-
-- [Initial Setup](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#initial-setup)
-- [Learn About Docs](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#learn-about-docs)
-- [Learning About CockroachDB](https://github.com/cockroachdb/docs/wiki/New-Writer-Onboarding#learn-about-cockroachdb)
-
-# Initial Setup
-
-This section helps you set up the tools you'll need to write the docs and use CockroachDB. 
+This page helps you set up the tools you'll need to write the docs and use CockroachDB. 
 
 1. Install [Homebrew](https://brew.sh/), a macOS package manager you'll use for a few different installations:
 
@@ -59,12 +51,3 @@ This section helps you set up the tools you'll need to write the docs and use Co
    $ cd src/github.com/cockroachdb/docs
    $ bundle
    ```
-
-# Learn About Docs
-
-Once your tools are set up:
-
-1. Open the docs repo in your text editor (`src/github.com/cockroachdb/docs`).
-1. Start learning about the [docs structure](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md#docs-structure).
-1. Start learning about basic [docs style guidelines](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md#style-guide).
-1. Get familiar with common [docs workflows](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks).
