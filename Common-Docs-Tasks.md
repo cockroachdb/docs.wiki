@@ -115,7 +115,7 @@ TBD
 
 ## Using GitHub Desktop
 
-You can use the [GitHub Desktop app](https://desktop.github.com/)) to do most of the Docs workflow, but in an easier-to-understand UI instead of the command line.
+You can use the [GitHub Desktop app](https://desktop.github.com/) to do most of the Docs workflow, but in an easier-to-understand UI instead of the command line.
 
 ### GitHub Desktop Setup
 
