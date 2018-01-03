@@ -1,6 +1,6 @@
 This page provides instructions for common docs tasks. It's intended for internal CockroachDB contributors working from branches in the docs repo rather than from external forks. 
 
-**Note:** With `git`, there are many ways to reach the same outcome. The `git` steps here are based on Jesse's current workflow. If there's a better/more efficient way to do something, please let him know. 
+**Note:** With `git`, there are many ways to reach the same outcome. The `git` steps here are based on Jesse's current workflow. If there's a better/more efficient way to do something, please let him know. You can also use the [GitHub Desktop app](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#using-github-desktop)
 
 - [Start Writing](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#start-writing)
 - [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
@@ -112,3 +112,73 @@ For info about making those changes, see [SQL Grammar Railroad Diagram Changes](
 ## Add Search Synonyms
 
 TBD
+
+## Using GitHub Desktop
+
+You can use the [GitHub Desktop app](https://desktop.github.com/)) to do most of the Docs workflow, but in an easier-to-understand UI instead of the command line.
+
+### GitHub Desktop Setup
+
+To install GitHub Desktop:
+
+1. Navigate to [GitHub Desktop](https://desktop.github.com/).
+2. Click **Download for macOS** (or the relevant link for your OS).
+3. Follow the instructions to install.
+4. Sign in to your GitHub account.
+
+If you have the Docs repo already on your computer:
+
+1. Navigate to **File > Add Local Repository...**.
+2. Choose the repo file.
+3. Click **Add Repository**.
+   The Docs repo will display in the left column.
+
+If you don't have the Docs repo:
+
+1. In GitHub Desktop, navigate to **File > Clone Repository**.
+2. On the **GitHub.com** tab, find `cockroachdb/docs`.
+3. Choose a location on your computer to save the Docs files.
+4. Click **Clone**.
+   The Docs repo will display in the left column.
+
+### Create a Branch
+
+1. On `master`, **Fetch origin** to get any recent updates.
+2. Create a new branch off of `master`.
+   - Go to **Branch > New Branch**.
+   - Enter a unique name for your branch.
+   - Click **Create Branch**.
+
+### Start Writing
+
+1. Write / edit markdown files in your text editor.
+3. Save your edits.
+   A list of local changes will display in the left column of GitHub Desktop.
+
+### Commit Changes
+
+When you want to save your changes to your branch, go to GitHub Desktop and commit your changes to your branch:
+
+1. Enter a **Summary**, a concise message describing changes.
+2. Enter a **Description** (optional).
+3. Click **Commit to [your-branch-name]**.
+
+### Get Reviewed
+
+Once you're ready to have work reviewed:
+
+1. Click **Publish branch** to push your commits to the server.
+2. Go to **Branch > Create Pull Request**.
+3. GitHub will load in your browser. Click **Create Pull Request**.
+4. In the PR, assign your initial reviewer, generally the CockroachDB engineer responsible for, or knowledgable about, the product area you're documenting.
+5. Edit your local branch based on feedback.
+6. [Commit changes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#commit-changes)
+7. To push edits to the server, click **Push Origin**.
+8. In the PR, assign someone from Docs to do a language/structure review. For new features, it's a good idea to assign someone from Product as well.
+9. Once you get LGTM from the reviewers, merge the PR and delete the remote branch.
+10. In GitHub Desktop, switch to `master` by using the **Current Branch** dropdown.
+11. Click **Fetch Origin** to update your local version of `master`.
+12. Delete the local PR branch.
+   - In GitHub Desktop, make sure your current branch is the PR branch.
+   - Navigate to **Branch > Delete**.
+   - Click **Delete**.
