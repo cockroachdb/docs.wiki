@@ -7,6 +7,16 @@ To modify the railroad diagram, you must already have:
 ln -s /path/to/docs $GOPATH/src/github.com/cockroachdb
 ~~~
 
+If you're generating a railroad diagram for the first time, install the `docgen` tool:
+
+1. Go to the `cockroach` repo.
+2. Checkout master.
+3. `git pull`
+4. `make`
+5. `go install ./pkg/cmd/docgen`
+
+This should also be done periodically.
+
 ## Structure
 The railroad diagrams are handled in `docs/generate/main.go` in the block beginning `specs := []stmtSpec`.
 
@@ -59,27 +69,76 @@ Once you're done working, make sure to remove the `fmt.Println(s.name, string(g)
 
 ## Making Changes
 
-1. Before making any changes to the file, start a new branch:
+1. Before making any changes to the file, start a new branch in the `cockroach` repo:
+
+    ~~~
+    git checkout master
+    ~~~
+    ~~~
+    git pull
+    ~~~
     ~~~
     git branch -b new-diagram
     ~~~
 
-2.  Make changes to `main.go`.
+2. Add or change statement in `cockroach/pkg/cmd/docgen/diagrams.go`.
+3. Navigate to root `cockroach` directory.
+4. Enter `make bin/.docgen_bnfs` or `make generate` or just `make`.
+   The last two are simpler but just take longer the first time. This will take a while to generate everything you need. It shouldn't produce any errors. If it does, contact a dev who's familiar with the tool (Matt Jibson at the time of writing).
+5. Check that the diagrams were generated in `cockroachdb/cockroach/docs/generated/sql/bnf`
+6. Copy the generated diagram. Use:
 
-3. Generate diagrams based on your changes
+   ~~~
+   cat docs/generated/sql/bnf/create_sequence_stmt.bnf | pbcopy`
+   ~~~
+
+   Or navigate to the new file and copy the content.
+
+7. Paste at http://www.bottlecaps.de/rr/ui.
+8. Click **View Diagram**. Should look correct.
+9. Commit your changes.
     ~~~
-    cd path/to/docs
+    git status
     ~~~
     ~~~
-    make
+    git add . 
+    ~~~
+    ~~~
+    git commit
+    ~~~
+    Commit message:
+    ~~~
+    docs: add X diagram
+    Release note: None
     ~~~
 
-    This will take a while to generate everything you need. It shouldn't produce any errors. If it does, contact a dev who's familiar with the tool (Matt Jibson at the time of writing).
+10. `git push origin`
 
-    If you're generating a new diagram, this will generate the `.html` file you need. You'll then be able to go into the `.md `file you want to use it and add it with a line of code that looks like:
+Once the `cockroach` PR has been merged:
+
+1. Go to `docs` repo.
+2. `git checkout master`
+3. `git pull`
+4. Create new branch.
+5. To generate SVGs for all new/changed diagrams, run the following from the `cockroachdb` dir:
+
+    ~~~
+    docgen grammar svg ./cockroach/docs/generated/sql/bnf/ ./docs/_includes/sql/v2.0/diagrams/
+    ~~~
+    
+    The first flag points to the `.bnf` files you generated in the `cockroach` repo. The second flag points to the location in the `docs` repo where the corresponding SVG `.html` files should be generated.
+
+    To generate a specific svg, add the `--filter` flag:
+    ~~~
+    docgen grammar svg … --filter=create_sequence
+    ~~~
+
+    If you're generating a new diagram, this will generate the `.html` file you need. You'll then be able to go into the `.md` file you want to use it in and add it with a line of code that looks like:
     ~~~
     {% include sql/diagrams/diagram.html %}
     ~~~
+    
+    If the formatting looks off, add `<section>`...`</section>`
 
 4. Using Jekyll, check to make sure your changes look like you expect and everything's copacetic.
 
