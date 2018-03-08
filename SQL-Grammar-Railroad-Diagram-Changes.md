@@ -18,7 +18,7 @@ If you're generating a railroad diagram for the first time, install the `docgen`
 This should also be done periodically.
 
 ## Structure
-The railroad diagrams are handled in `docs/generate/main.go` in the block beginning `specs := []stmtSpec`.
+The railroad diagrams are handled in `cockroach/pkg/cmd/docgen/diagrams.go` in the block beginning `specs := []stmtSpec`.
 
 This block contains all of the modifications we make to the default railroad diagrams. Each of these changes are structured using these functions:
 
