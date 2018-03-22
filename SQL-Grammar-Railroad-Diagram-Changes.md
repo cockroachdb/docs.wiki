@@ -78,7 +78,7 @@ Once you're done working, make sure to remove the `fmt.Println(s.name, string(g)
     git pull
     ~~~
     ~~~
-    git branch -b new-diagram
+    git checkout -b new-diagram
     ~~~
 
 2. Add or change statement in `cockroach/pkg/cmd/docgen/diagrams.go`.
