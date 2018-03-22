@@ -114,6 +114,8 @@ Once you're done working, make sure to remove the `fmt.Println(s.name, string(g)
 
 10. `git push origin`
 
+11. Open a PR and assign an engineer to review (probably mjibson or dt)
+
 Once the `cockroach` PR has been merged:
 
 1. Go to `docs` repo.
