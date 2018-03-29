@@ -140,7 +140,7 @@ Once the `cockroach` PR has been merged:
     {% include sql/diagrams/diagram.html %}
     ~~~
     
-    If the formatting looks off, add `<section>`...`</section>`
+    If the formatting looks off, add `<div>`...`</div>`
 
 4. Using Jekyll, check to make sure your changes look like you expect and everything's copacetic.
 
