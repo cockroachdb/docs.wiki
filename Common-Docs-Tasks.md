@@ -86,7 +86,7 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 Note: After removing commits, to push to an existing remote branch, you'll need to use the --force flag, e.g., git push --force origin <branch name>.
 ## Regenerate SQL Diagrams and Function Docs
 
-If there have been any changes to our SQL syntax of functions, you need to regenerate our [SQL diagrams](https://github.com/cockroachdb/docs/tree/master/_includes/sql/diagrams) and [functions and operators](https://github.com/cockroachdb/docs/tree/master/_includes/sql) documentation. 
+If there have been any changes to our SQL syntax of functions, you need to regenerate our [SQL diagrams](https://github.com/cockroachdb/docs/tree/master/_includes/sql/v2.0/diagrams/) and [functions and operators](https://github.com/cockroachdb/docs/tree/master/_includes/sql) documentation. 
 
 1. Update your copy of the `cockroach` repo, for example:
 
