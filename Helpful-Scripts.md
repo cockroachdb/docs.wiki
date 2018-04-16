@@ -1,5 +1,10 @@
 This page documents some scripts that may be of use when working on docs for CockroachDB.
 
+- [tgv](#tgv)
+- [start-local-cluster](#start-local-cluster)
+
+<a name="tgv" />
+
 ## tgv - generate railroad diagrams more easily
 
 We have to [generate railroad diagrams from CockroachDB's BNF](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#regenerate-sql-diagrams-and-function-docs), which can be a little fiddly.
@@ -11,7 +16,7 @@ TGV is a type of high-speed train.  Get it? 😄
 It looks for the cockroach source code and the docs directory in either:
 
 - The standard "GOPATH" locations, e.g., `~/go/...`, or
-- In `COCKROACH_DOCS_REPO` and `COCKROACH_CODE_REPO`, respectively (since I don't like storing `docs` in the wierd golang directory hierarchy)
+- In `COCKROACH_DOCS_REPO` and `COCKROACH_CODE_REPO`, respectively (since I don't like storing `docs` in the deeply nested golang directory hierarchy)
 
 Note: it also rebuilds the `docgen` command automatically every time, since for some reason that helps it to work. 🤷‍♂️ 
 
@@ -81,6 +86,8 @@ generate_cockroach_bnfs();
 generate_docs_svgs();
 ~~~
 
+<a name="start-local-cluster" />
+
 ## start-local-cluster - fire up a local cluster of N nodes, quickly
 
 This script (and its ugly friend `stop-local-cluster`) are convenient for firing up and tearing down local clusters with an arbitrary number of nodes.
@@ -114,6 +121,8 @@ $ stop-local-cluster
 Note: THIS GOES NUCLEAR on all cockroach processes on your system using `pkill`.  This may be updated in future but it's not clear it's worth doing.  If we gave the clusters different names, this would be worth doing.  Although at that point you should just use `roachprod` and get off the local machine.
 
 Finally, here are the programs.  They are written in Perl and should run on any Mac.
+
+start-local-cluster:
 
 ~~~ perl
 #!/usr/bin/env perl
