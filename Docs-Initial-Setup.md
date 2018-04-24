@@ -39,15 +39,9 @@ This page helps you set up the tools you'll need to write the docs and use Cockr
    ```
    All files for the docs site live in this [`cockroachdb/docs`](https://github.com/cockroachdb/docs) GitHub repository. Most of the files we write are in the Markdown format. We then use Jekyll, a static website generator, to transform the Markdown and other files into HTML.
 
-1. Install Bundler:
+1. From your local copy of the docs repo, install Bundler, [Jekyll](https://jekyllrb.com/), and some other dependencies for building the docs locally:
 
    ```
-   $ gem install bundler
-   ```
-
-1. From your local copy of the docs repo, install [Jekyll](https://jekyllrb.com/) and some other dependencies for building the docs locally:
-
-   ```
-   $ cd src/github.com/cockroachdb/docs
-   $ bundle
+   $ cd go/src/github.com/cockroachdb/docs
+   $ make
    ```
