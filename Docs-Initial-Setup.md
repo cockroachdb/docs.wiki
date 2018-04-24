@@ -22,7 +22,7 @@ This page helps you set up the tools you'll need to write the docs and use Cockr
 1. Install Go and some other requirements for building CockroachDB from source:
 
    ```
-   $ brew install cmake node yarn go
+   $ brew install autoconf cmake node yarn go
    ```
    It's easy to download and use our [official release binaries](https://www.cockroachlabs.com/docs/install-cockroachdb.html), but you'll need to build from source to test features that haven't yet been released.
 
