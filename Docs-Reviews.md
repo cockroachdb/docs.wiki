@@ -6,8 +6,7 @@ Step | Reviewer | Focus
 -----|----------|------
 1 | Engineer | Technical accuracy and completion.
 2 | [Docs review partner](#docs-review-partners) | Language and usability. Reviewer should test the docs as well.
-3 | Product Manager | Messaging and connection to user stories. This is most essential for new features.  
-4 | Jesse | Final review.
+3 | Jesse | Final review. Optionally, you can assign the PM to review, especially for new features.
 
 ## Docs review partners
 
