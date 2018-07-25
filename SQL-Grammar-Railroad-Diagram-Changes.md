@@ -125,7 +125,7 @@ Once the `cockroach` PR has been merged:
 5. To generate SVGs for all new/changed diagrams, run the following from the `cockroachdb` dir:
 
     ~~~
-    docgen grammar svg ./cockroach/docs/generated/sql/bnf/ ./docs/_includes/sql/v2.0/diagrams/
+    docgen grammar svg ./cockroach/docs/generated/sql/bnf/ ./docs/_includes/v2.1/sql/diagrams/
     ~~~
     
     The first flag points to the `.bnf` files you generated in the `cockroach` repo. The second flag points to the location in the `docs` repo where the corresponding SVG `.html` files should be generated.
