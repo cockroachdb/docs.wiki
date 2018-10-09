@@ -22,7 +22,7 @@ The following is a complete list of the label groups and misc. labels used on do
    * O-internal: Internal users.
    * O-release-note
    * O-roadmap
- * X-<close reason>
+ * X (close reason)
    * X-duplicate: Duplicate of another issue.
    * X-invalid: Unable to reproduce, not actually an issue, etc.
    * X-wontfix: A legitimate issue, but we’re not going to fix it.
