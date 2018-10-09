@@ -1,4 +1,4 @@
-The following is a complete list of the label groups and misc. labels used on docs issues.
+The following is a complete list of the label groups and misc. labels used on docs issues:
 
  * A-rea (the product area that an issue belongs to)
    * A-channel&hosted
