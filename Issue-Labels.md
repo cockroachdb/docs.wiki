@@ -32,5 +32,6 @@ There are some other, useful labels that we’ll keep ungrouped, since they indi
  * fixitday: Issues fixed during a Fixitday event.
  * help-wanted
  * in progress: Added by waffle.io when an issue is associated with an open PR.
+ * ready: Auto-added to `O-release-note` issues. This moves an issue into the "Next" column in our waffle view. Do we need this?
  * training
  * wtd-writing-day: Reserved for CockroachDB participation in the WTD open source writing day.
