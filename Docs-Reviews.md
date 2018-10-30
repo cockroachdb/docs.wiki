@@ -18,7 +18,7 @@ Amruta (UI/CLI) | Sean
 Lauren (Ops & Tools)| Amruta
 Rich (SQL) | Lauren
 Sean (Core) | Rich
-Jesse (Channels) | Ad-hoc 
+Jesse (Channel) | Ad-hoc 
 
 For 2.1 release:
 
