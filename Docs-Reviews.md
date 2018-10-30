@@ -10,6 +10,16 @@ Step | Reviewer | Focus
 
 ## Docs review partners
 
+For 2.2 release:
+
+Writer | Reviewer
+-------|---------
+Amruta (UI/CLI) | Sean
+Lauren (Ops & Tools)| Amruta
+Rich (SQL) | Lauren
+Sean (Core) | Rich
+Jesse (Channels) | Ad-hoc 
+
 For 2.1 release:
 
 Writer | Reviewer
