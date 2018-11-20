@@ -25,10 +25,10 @@ The following is a complete list of the label groups and misc. labels used on do
    * O-release-note
    * O-roadmap
  * P-riority
-   * P-0: Urgent/next 2 weeks.
-   * P-1: Must be done this quarter.
-   * P-2: Secondary task.
-   * P-3: Nice-to-have.
+   * P-0: Urgent; must be done in next 2 weeks.
+   * P-1: High priority; must be done this release.
+   * P-2: Normal priority; secondary task.
+   * P-3: Low priority; nice-to-have.
  * X (close reason)
    * X-duplicate: Duplicate of another issue.
    * X-invalid: Unable to reproduce, not actually an issue, etc.
