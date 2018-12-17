@@ -1,3 +1,13 @@
+## Before you start reviews
+
+Before you open a pull request and ask for reviews, make sure you have completed commonly forgotten tasks:
+
+- Add any relevant **See also** links at the bottom of each doc.
+- For new SQL statement pages, add the new statement to the [SQL Statements](https://www.cockroachlabs.com/docs/dev/sql-statements.html) doc.
+- Check the output locally using `make standard` or `make managed`
+- Build the docs and run the lint checker (and other tests) using `make test`.
+- [Squash commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits).
+
 ## Sequence
 
 Once you have a PR ready for review, the standard sequence is:
