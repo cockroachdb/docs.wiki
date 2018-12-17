@@ -24,8 +24,8 @@ For 2.2 release:
 
 Writer | Reviewer
 -------|---------
-Amruta (UI/CLI) | Sean
-Lauren (Ops & Tools)| Amruta
+Amruta (UI/CLI, Security) | Sean
+Lauren (Ops & Tools, Managed)| Amruta
 Rich (SQL) | Lauren
 Sean (Core) | Rich
 Jesse (Channel) | Ad-hoc 
