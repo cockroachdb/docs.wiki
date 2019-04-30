@@ -20,7 +20,16 @@ Step | Reviewer | Focus
 
 ## Docs review partners
 
-For 2.2 release:
+For 19.2 release:
+
+Writer | Reviewer
+-------|---------
+Amruta  | Lauren
+Lauren | Rich
+Rich  | Amruta
+Jesse | Ad-hoc
+
+For 19.1 release:
 
 Writer | Reviewer
 -------|---------
