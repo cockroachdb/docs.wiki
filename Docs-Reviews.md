@@ -25,8 +25,9 @@ For 19.2 release:
 Writer | Reviewer
 -------|---------
 Amruta  | Lauren
-Lauren | Rich
-Rich  | Amruta
+Lauren | Amruta
+Rich | Eric
+Eric | Rich
 Jesse | Ad-hoc
 
 For 19.1 release:
