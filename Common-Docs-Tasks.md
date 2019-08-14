@@ -23,7 +23,9 @@ When you're starting a new docs project:
 1. Get any recent updates to `master`: `git pull`.
 1. Create a new branch: `git checkout -b "<your branch name>"`.
 1. Write/edit markdown files in your text editor.
-1. Build a local version using `make standard` to view your changes. More about that [here](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md#build-and-test-the-docs-locally).
+1. [Build a local version of the docs](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md#build-and-test-the-docs-locally) to view your changes:
+    - Use `make standard` to build CockorachDB docs.
+    - Use `make managed` to build Managed CockroachDB docs.
 1. Check the files you've changed: `git status`.
 1. Stage your changes for commit: `git add .` (stage all changed files) or `git add <filename>` (stage a specific file).
 1. Commit your changes: `git commit -m "<concise message describing changes>"`.
