@@ -8,7 +8,7 @@ This page provides instructions for common docs tasks. It's intended for interna
 - [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
 - [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
 - [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
-- [Regenerate SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#regenerate-sql-diagrams-and-function-docs)
+- [SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#regenerate-sql-diagrams-and-function-docs)
 - [Change a SQL Diagram](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#change-a-sql-diagram)
 - [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
 
@@ -87,31 +87,52 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 8. Press `esc` + `:wq` + `enter`.
 
 Note: After removing commits, to push to an existing remote branch, you'll need to use the --force flag, e.g., git push --force origin <branch name>.
-## Regenerate SQL Diagrams and Function Docs
 
-If there have been any changes to our SQL syntax of functions, you need to regenerate our [SQL diagrams](https://github.com/cockroachdb/docs/tree/master/_includes/sql/v2.0/diagrams/) and [functions and operators](https://github.com/cockroachdb/docs/tree/master/_includes/sql) documentation. 
+## Generated Docs (SQL Diagrams and Function Tables)
 
-1. Update your copy of the `cockroach` repo, for example:
+We generate SQL [syntax diagrams](https://en.wikipedia.org/wiki/Syntax_diagram) and function syntax tables from source code using an internal tool called [`docgen`](https://github.com/cockroachdb/cockroach/tree/master/pkg/cmd/docgen).
 
-   ```
-   $ cd src/github.com/cokroachdb/cockroach
-   $ git checkout master
-   $ git fetch upstream
-   $ git merge upstream/master
-   ```
-2. Move to your copy of the `docs` repo, for example: `cd src/github/cockroachdb/docs`.
-3. Switch to the branch in which you want to include sql diagram and function updates: `git checkout <branch name>`.
-4. Run: `make`. 
-5. Commit the changes, etc.
+When you build `cockroach` from source, the [makefile](https://github.com/cockroachdb/cockroach/blob/master/Makefile) calls `docgen` to generate BNF files for SQL diagrams to `docs/generated/sql/bnf` and function table markdown files to `docs/generated/sql`. The following lines are included in the `cockroach` makefile:
+``` make
+bin/.docgen_bnfs: bin/docgen
+	docgen grammar bnf docs/generated/sql/bnf --quiet
+	touch $@
 
-## Change a SQL Diagram
+bin/.docgen_functions: bin/docgen
+	docgen functions docs/generated/sql --quiet
+	touch $@
+```
 
-To make our SQL diagrams more usable and intuitive, you can:
+When support for new SQL statements or functions is added, you need to generate new diagrams or tables with `docgen` and add, commit, and push them to the docs repo as a part of your doc update PR. When syntax or usage is updated, you need to regenerate the diagrams/tables and replace old ones.
 
+If you want to generate the doc files more quickly, you can run `docgen` manually. Every time you use `docgen` manually, make sure that you first do the following:
+
+1. Go to your local copy of the `cockroach` repo.
+2. `git checkout master`
+3. `git pull`
+4. `make` (this takes a minute)
+5. `go install ./pkg/cmd/docgen`
+
+
+### SQL Diagrams (also called "railroad diagrams")
+
+When you generate new SVG diagrams, make sure that you copy them over to the docs repo, in `docs/_includes/<version>/sql/diagrams/` for each version of CockroachDB for which the changes were made. 
+
+To make our SQL diagrams (also called "railroad diagrams") more usable and intuitive, you can:
 - Rename parameters and unlink them so they don't point to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 - Inline parameters so users don't have to go to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 
-For info about making those changes, see [SQL Grammar Railroad Diagram Changes](https://github.com/cockroachdb/docs/wiki/SQL-Grammar-Railroad-Diagram-Changes)
+For info about generating SQL diagrams and making custom edits to diagrams, see [SQL Grammar Railroad Diagram Changes](https://github.com/cockroachdb/docs/wiki/SQL-Grammar-Railroad-Diagram-Changes).
+
+### Functions
+
+When you generate new markdown tables, make sure that you copy them over to the docs repo, in `docs/_includes/<version>/sql/` for each version of CockroachDB for which the changes were made.
+
+To generate new function tables manually, using `docgen`:
+1. `cd $HOME/go/bin`
+1. `./docgen functions $HOME/go/src/github.com/cockroachdb/docs/_includes/<version>/sql` for each version of CockroachDB for which the changes were made.
+
+[`funcs.go`](https://github.com/cockroachdb/cockroach/blob/master/pkg/cmd/docgen/funcs.go) handles the function tables with function syntax for all [supported functions](https://www.cockroachlabs.com/docs/stable/functions-and-operators.html).
 
 ## Add Search Synonyms
 
