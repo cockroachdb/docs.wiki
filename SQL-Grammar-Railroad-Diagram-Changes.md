@@ -167,3 +167,91 @@ However, looking at what's inside of it, it's not enormously useful (just [`expr
 ` {name: "execute_stmt", inline: []string{"execute_param_clause", "expr_list"}}`
 
 At this point we're showing that the execute_param_clause as an optional, parenthesis-enclosed list of `a_expr`s. However, `a_expr` is a pretty knotted and unwieldily beast, so we'd probably elect to stop burrowing at that point.
+
+## Helper scripts
+
+### `tvg`
+
+@rmloveland wrote the following script to automate most of these steps:
+
+``` perl
+#!/usr/local/bin/perl -s
+
+use strict;
+use warnings;
+use autodie;
+use feature qw/ say /;
+
+our ( $verbose, $filter );
+my @versions = qw/ v19.2 /;
+
+die qq[Usage: tgv [-verbose, -filter=FILTER_ARG]\n] unless defined($filter);
+
+my $cockroach_dir = qq[$ENV{HOME}/go/src/github.com/cockroachdb];
+
+my $docgen_binary = qq[$ENV{HOME}/go/bin/docgen];
+
+my $docs_dir = $ENV{COCKROACH_DOCS_REPO};
+unless ( defined $docs_dir ) {
+    $docs_dir = qq[$cockroach_dir/docs];
+}
+
+my $code_dir = $ENV{COCKROACH_CODE_REPO};
+unless ( defined $code_dir ) {
+    $code_dir = qq[$cockroach_dir/cockroach];
+}
+
+sub build_new_docgen_binary {
+    my $cmd = qq[go install ./pkg/cmd/docgen];
+    say qq[\$ cd $code_dir] if $verbose;
+    say qq[\$ $cmd]         if $verbose;
+    chdir($code_dir) && system $cmd;
+}
+
+sub generate_cockroach_bnfs {
+    my $cmd = qq[make bin/.docgen_bnfs];
+    say qq[\$ cd $code_dir] if $verbose;
+    say qq[\$ $cmd]         if $verbose;
+    chdir($code_dir) && system $cmd;
+}
+
+sub generate_docs_svgs {
+
+    for my $version (@versions) {
+        my $filter_arg = $filter ? qq[--filter=$filter] : '';
+        my $cmd = <<"EOF";
+$docgen_binary grammar svg $code_dir/docs/generated/sql/bnf/ $docs_dir/_includes/$version/sql/diagrams/ $filter_arg
+EOF
+        say qq[\$ cd $cockroach_dir] if $verbose;
+        say qq[\$ $cmd]              if $verbose;
+        chdir($cockroach_dir) && system $cmd;
+    }
+}
+
+build_new_docgen_binary();
+generate_cockroach_bnfs();
+generate_docs_svgs();
+
+__END__
+
+$ export COCKROACH_DOCS_REPO=$HOME/go/src/github.com/cockroachdb/docs
+$ export COCKROACH_CODE_REPO=$HOME/go/src/github.com/cockroachdb/cockroach
+$ tgv -filter=import
+```
+
+#### To use `tvg`:
+1. `brew install perl`
+1. Copy the script definition to a file named `tgv`
+1. Edit the following lines in `tgv`:
+    - `my @versions = qw/ v2.0 v2.1 v19.1 /;` (Add or remove space-delimited doc versions)
+    - `export COCKROACH_DOCS_REPO=$HOME/go/src/github.com/cockroachdb/docs` (Change to match your `docs` repo path)
+    - `export COCKROACH_CODE_REPO=$HOME/go/src/github.com/cockroachdb/cockroach` (Change to match your `cockroach` repo path)
+1. `tvg -filter=<statement-strings>` where _`<statement-strings>`_ filters the diagrams that you want to build from the latest `cockroach` repo.
+1. Check `docs/_includes/version/sql/diagrams/` for the new diagram file for all versions specified in the `tvg` file.
+1. Make sure to include the new image file in the statement's dedicated documentation page.
+1. Go to your docs repo, run `make standard`, and check the page where you included the image file. It should be rendered in HTML.
+
+#### What `tvg` does
+1. Builds a new `docgen` binary to `$HOME/go/bin/docgen`.
+1. Uses the `docgen` binary to generate BNF files for filtered statements to `cockroach/docs/generated/sql/bnf/`. If no filter is specified, it generates all statements.
+1. Generates SVG diagrams (HTML files) to `docs/_includes/version/sql/diagrams/` from the BNF files of filtered statements, for all versions specified in the `tvg` file.
