@@ -8,7 +8,7 @@ This page provides instructions for common docs tasks. It's intended for interna
 - [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
 - [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
 - [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
-- [SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#regenerate-sql-diagrams-and-function-docs)
+- [SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#generated-docs-sql-diagrams-and-function-tables)
 - [Change a SQL Diagram](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#change-a-sql-diagram)
 - [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
 
@@ -118,7 +118,7 @@ If you want to generate the doc files more quickly, you can run `docgen` manuall
 
 When you generate new SVG diagrams, make sure that you copy them over to the docs repo, in `docs/_includes/<version>/sql/diagrams/` for each version of CockroachDB for which the changes were made. 
 
-To make our SQL diagrams (also called "railroad diagrams") more usable and intuitive, you can:
+To make our SQL diagrams (also called "railroad diagrams") more usable and intuitive, you can also:
 - Rename parameters and unlink them so they don't point to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 - Inline parameters so users don't have to go to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 
@@ -128,11 +128,11 @@ For info about generating SQL diagrams and making custom edits to diagrams, see 
 
 When you generate new markdown tables, make sure that you copy them over to the docs repo, in `docs/_includes/<version>/sql/` for each version of CockroachDB for which the changes were made.
 
-To generate new function tables manually, using `docgen`:
+To generate new function tables manually using `docgen`:
 1. `cd $HOME/go/bin`
 1. `./docgen functions $HOME/go/src/github.com/cockroachdb/docs/_includes/<version>/sql` for each version of CockroachDB for which the changes were made.
 
-[`funcs.go`](https://github.com/cockroachdb/cockroach/blob/master/pkg/cmd/docgen/funcs.go) handles the function tables with function syntax for all [supported functions](https://www.cockroachlabs.com/docs/stable/functions-and-operators.html).
+`docgen` pulls the description strings and function syntax from the function definitions in `cockroach/pkg/sql/sem/builtins/`. [`funcs.go`](https://github.com/cockroachdb/cockroach/blob/master/pkg/cmd/docgen/funcs.go) handles the function tables with function syntax for all [supported functions](https://www.cockroachlabs.com/docs/stable/functions-and-operators.html).
 
 ## Add Search Synonyms
 
