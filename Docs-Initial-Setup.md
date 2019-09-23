@@ -45,3 +45,13 @@ This page helps you set up the tools you'll need to write the docs and use Cockr
    $ cd go/src/github.com/cockroachdb/docs
    $ make
    ```
+
+Troubleshooting
+---------------
+
+An issue that has come up is a ```'require': incompatible library version``` error when running `make standard`. The issue seems to be caused by RVM overwriting the namespacing that the Makefile tries to do to a `gems` subdirectory. This issue was resolved with:
+  
+   ```
+   $ rvm gemset empty
+   $ touch Gemfile.lock && make standard
+   ```
