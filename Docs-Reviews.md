@@ -4,7 +4,7 @@ Before you open a pull request and ask for reviews, make sure you have completed
 
 - Add any relevant **See also** links at the bottom of each doc.
 - For new SQL statement pages, add the new statement to the [SQL Statements](https://www.cockroachlabs.com/docs/dev/sql-statements.html) doc.
-- Check the output locally using `make standard` or `make managed`
+- Check the output locally using `make cockroachdb` or `make cockroachcloud`
 - Build the docs and run the lint checker (and other tests) using `make test`.
 - [Squash commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits).
 
@@ -20,7 +20,17 @@ Step | Reviewer | Focus
 
 ## Docs review partners
 
-For 19.2 release:
+For 20.1 release:
+
+Writer | Reviewer
+-------|---------
+Rich (KV/AppDev) | Ryan
+Ryan (Ops/Observability) | Rich
+Eric (SQL/AppDev) | Amruta
+Amruta (Cloud/IAM&Security) | Ryan
+Lauren (IO) | Eric
+
+19.2 release:
 
 Writer | Reviewer
 -------|---------
