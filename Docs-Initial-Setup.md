@@ -26,12 +26,6 @@ This page helps you set up the tools you'll need to write the docs and use Cockr
    ```
    It's easy to download and use our [official release binaries](https://www.cockroachlabs.com/docs/install-cockroachdb.html), but you'll need to build from source to test features that haven't yet been released.
 
-1. Get the CockroachDB code:
-
-   ```
-   $ go get -d github.com/cockroachdb/cockroach
-   ```
-
 1. Get the docs "code":
 
    ```
@@ -43,7 +37,13 @@ This page helps you set up the tools you'll need to write the docs and use Cockr
 
    ```
    $ cd go/src/github.com/cockroachdb/docs
-   $ make
+   $ make cockroachdb
+   ```
+
+1. Get the CockroachDB code:
+
+   ```
+   $ go get -d github.com/cockroachdb/cockroach
    ```
 
 Troubleshooting
