@@ -1,7 +1,7 @@
 Welcome to the CockroachDB docs wiki!
 
 ## External Contribution
-See [CONTRIBUTING.md](https://github.com/cockroachdb/docs/blob/gh-pages/CONTRIBUTING.md).
+See [CONTRIBUTING.md](https://github.com/cockroachdb/docs/blob/master/CONTRIBUTING.md).
 
 ## Internal Contribution
 - [Start Writing](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#start-writing)
