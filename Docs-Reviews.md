@@ -24,7 +24,7 @@ For 20.1 release:
 
 Writer | Reviewer
 -------|---------
-Rich (KV/AppDev) | Ryan
+Rich (KV/AppDev) | Lauren
 Ryan (Ops/Observability) | Rich
 Eric (SQL/AppDev) | Amruta
 Amruta (Cloud/IAM&Security) | Ryan
