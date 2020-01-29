@@ -55,7 +55,7 @@ When you merge a PR, the changes are automatically published to our GitHub Pages
 
 ## Release Notes
 
-See the [cockroach wiki](https://github.com/cockroachdb/cockroach/wiki/Release-Process#update-docs).
+See the [cockroach wiki](https://cockroachlabs.atlassian.net/wiki/spaces/ENG/pages/73105625/Release+process).
    
 ## Squash Commits
 
