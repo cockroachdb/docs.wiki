@@ -8,7 +8,8 @@ This page provides instructions for common docs tasks. It's intended for interna
 - [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
 - [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
 - [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
-- [SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki#generated-docs-sql-diagrams-and-function-tables)
+- [Generated Docs](https://github.com/cockroachdb/docs/wiki#generated-docs)
+- [Cluster Settings/Session Variables)(https://github.com/cockroachdb/docs/wiki#cluster-settings-and-session-variables)
 - [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
 
 ## Start Writing
@@ -87,7 +88,7 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 
 Note: After removing commits, to push to an existing remote branch, you'll need to use the --force flag, e.g., git push --force origin <branch name>.
 
-## Generated Docs (SQL Diagrams and Function Tables)
+## Generated Docs
 
 When support for new SQL statements or functions is added or updated, in addition to documenting the updates, you need to generate new SQL [syntax diagrams](https://en.wikipedia.org/wiki/Syntax_diagram) or function syntax tables. After generating the diagrams/tables, you need to add, commit, and push the changes to the `docs` repo as a part of the documentation PR. When syntax or usage is updated, make sure that you regenerate the diagrams/tables and replace old ones!
 
@@ -178,6 +179,10 @@ To generate new function tables manually using `docgen`:
 1. `./docgen functions $HOME/go/src/github.com/cockroachdb/docs/_includes/<version>/sql` for each version of CockroachDB for which the changes were made.
 
 `docgen` pulls the description strings and function syntax from the function definitions in `cockroach/pkg/sql/sem/builtins/`. [`funcs.go`](https://github.com/cockroachdb/cockroach/blob/master/pkg/cmd/docgen/funcs.go) handles the function tables with function syntax for all [supported functions](https://www.cockroachlabs.com/docs/stable/functions-and-operators.html).
+
+## Cluster Settings and Session Variables
+
+Cluster settings and session variables are primarily documented on the [cluster settings](https://www.cockroachlabs.com/docs/stable/cluster-settings.html) page and the [`SHOW session variable`](https://www.cockroachlabs.com/docs/stable/show-vars.html) and [`SET session variable`](https://www.cockroachlabs.com/docs/stable/set-vars.html) pages. The [session variables table](https://github.com/cockroachdb/docs/blob/master/_includes/v20.1/misc/session-vars.html)(there is one table, included in both `SET` and `SHOW` pages) needs to be updated manually. The [cluster settings table](https://github.com/cockroachdb/docs/blob/master/_includes/v20.1/sql/settings/settings.md) is generated to a [`settings.html`](https://github.com/cockroachdb/cockroach/blob/master/docs/generated/settings/settings.html) file when you make cockroach from source. This file generates rows for all "public" cluster settings (i.e., cluster settings that won't destabilize the cluster - settings that users are expected to change). When you want to update this table in the docs, just fetch, pull, and make cockroach from source, and then copy and paste the generated settings.html file to the docs repo.
 
 ## Add Search Synonyms
 
