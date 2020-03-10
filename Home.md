@@ -9,7 +9,7 @@ This page provides instructions for common docs tasks. It's intended for interna
 - [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
 - [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
 - [Generated Docs](https://github.com/cockroachdb/docs/wiki#generated-docs)
-- [Cluster Settings/Session Variables)(https://github.com/cockroachdb/docs/wiki#cluster-settings-and-session-variables)
+- [Cluster Settings/Session Variables](https://github.com/cockroachdb/docs/wiki#cluster-settings-and-session-variables)
 - [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
 
 ## Start Writing
