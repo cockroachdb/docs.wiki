@@ -133,6 +133,25 @@ To generate new function tables manually using `docgen`:
 
 `docgen` pulls the description strings and function syntax from the function definitions in `cockroach/pkg/sql/sem/builtins/`. [`funcs.go`](https://github.com/cockroachdb/cockroach/blob/master/pkg/cmd/docgen/funcs.go) handles the function tables with function syntax for all [supported functions](https://www.cockroachlabs.com/docs/stable/functions-and-operators.html).
 
+## Updating the Interactive SQL Help Text
+
+When support for new SQL statements is added to `cockroach`, or existing SQL statement support is updated, the [`pkg/sql/parser/sql.y`](https://github.com/cockroachdb/cockroach/blob/master/pkg/sql/parser/sql.y) SQL grammar file is updated. Part of this update to the grammar file includes adding or editing the help text that describes the syntax and behavior of a particular statement. At the bottom of the help text is a link to that statement's documentation page, written as `%SeeAlso: WEBDOCS/statement.html`. 
+
+Prior to v20.2, this help text was entirely the responsibility of the engineer(s) working on the statement. Because statements are often added before documentation is available, and because engineering is not responsible for user-facing SQL statement documentation, the links added could point to the wrong page, or to no page at all. Starting in v20.2, if a documentation page does not exist for a statement, there will be no doc link. It is the writer's responsibility to add the link in the help text. 
+
+When you add a documentation page for a *new* SQL statement, you must add a link to that page in the statement's help text in [`pkg/sql/parser/sql.y`](https://github.com/cockroachdb/cockroach/blob/master/pkg/sql/parser/sql.y). To do this:
+
+1. Create a new branch on your local fork of the [`cockroach` repo](https://github.com/cockroachdb/cockroach). Name it something like "docs-link-create-foo".
+1. Open `pkg/sql/parser/sql.y`, and find the `CREATE FOO` statement help text (it should start with `// %Help: CREATE FOO`).
+1. Locate the end of the help text (i.e., a break in the lines starting with `//`), and insert the following two lines: 
+    ```
+    //
+    // %SeeAlso: WEBDOCS/create-foo.html
+    ```
+    where `create-foo.md` is the name of the markdown file documenting the `CREATE FOO` statement.
+1. Save the file, stage and commit the change following the commit message guidelines (the commit title should begin with "`docs:`"), and then push the change to a new remote branch on your `cockroach` fork.
+1. Open a pull request from the remote branch on your `cockroach` fork. In the PR description, link to the docs issue for the new statement, and, if it makes sense, to the feature PR in `cockroach`.
+
 ## Add Search Synonyms
 
 TBD
