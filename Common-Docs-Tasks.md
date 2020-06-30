@@ -9,6 +9,7 @@ This page provides instructions for common docs tasks. It's intended for interna
 - [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
 - [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
 - [SQL Diagrams and Function Docs](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#generated-docs-sql-diagrams-and-function-tables)
+- [Updating the Interactive SQL Help Text](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#updating-the-interactive-sql-help-text)
 - [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
 
 ## Start Writing
@@ -153,6 +154,8 @@ When you add a documentation page for a *new* SQL statement, or when you update 
 1. Open a pull request from the remote branch on your `cockroach` fork. In the PR description, link to the docs issue for the new statement, and, if it makes sense, to the feature PR in `cockroach`.
 
 **Tip**: Look over the help text for a SQL statement before you start documenting the statement. This can help you come up with examples, better understand usage, and focus on which syntax/behavior aspects are the most important. 
+
+**Note**: When you *change* the name of a SQL statement docs file (or any docs file for that matter), always add `redirect`s from the file's previous name!
 
 ## Add Search Synonyms
 
