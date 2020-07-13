@@ -1,5 +1,5 @@
 
-|Type of Change | Update dev docs (20.1) | Update stable docs (19.2) | Update older docs|
+|Type of Change | Update dev docs (20.2) | Update stable docs (20.1) | Update older docs|
 |---------------|-----------------------|--------------------------|------------------|
 **20.1 product changes**<br><br>These are roadmap features or other changes announced via 20.1 release notes.<br><br>20.1 docs can be updated before these changes are available in an official release (e.g., when they’re only available on master). | Yes | No | No |
 **20.1 docs projects**<br><br>These are larger docs-only projects to better meet user needs. | Yes | Yes (if the change substantially benefits users of the stable version or reduces questions) | No |
