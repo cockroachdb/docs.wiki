@@ -6,8 +6,6 @@ CockroachDB docs should be:
 
 The following guidance is provided to ensure consistency.
 
-**Note:** This style guide should be viewed in its [rendered state](https://github.com/cockroachdb/docs/blob/master/STYLE.md), not in raw Markdown.
-
 Included in this guide:
 
 - [Language and tone](#language-and-tone)
