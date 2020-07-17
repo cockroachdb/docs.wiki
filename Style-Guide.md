@@ -9,7 +9,7 @@ The following guidance is provided to ensure consistency.
 Included in this guide:
 
 - [Style and tone](#style-and-tone)
-- [Inclusive Language](#inclusive-language)
+- [Inclusive language](#inclusive-language)
 - [Capitalization and punctuation](#capitalization-and-punctuation)
 - [File conventions](#file-conventions)
 - [Documentation types](#documentation-types)
@@ -57,7 +57,7 @@ Other general guidance about language and tone:
 
     **Example:** If you leave versioned binaries on your servers, you do not need to do anything.
 
-## Inclusive Language
+## Inclusive language
 
 We want our education materials to be inclusive and written with diversity in mind. This section provides general guidelines, best practices, and examples when writing docs or training materials. This is a work in progress and we welcome any feedback and additions.
 
