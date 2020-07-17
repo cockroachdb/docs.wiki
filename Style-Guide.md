@@ -8,7 +8,8 @@ The following guidance is provided to ensure consistency.
 
 Included in this guide:
 
-- [Language and tone](#language-and-tone)
+- [Style and tone](#style-and-tone)
+- [Inclusive Language](#inclusive-language)
 - [Capitalization and punctuation](#capitalization-and-punctuation)
 - [File conventions](#file-conventions)
 - [Documentation types](#documentation-types)
@@ -27,7 +28,7 @@ Included in this guide:
     - [Lists](#lists)
     - [Images](#images)
 
-## Language and tone
+## Style and tone
 
 CockroachDB docs should be helpful, humble, positive, and friendly. To achieve this, all docs should be factual and free from hyperbolic language.
 
@@ -55,6 +56,55 @@ Other general guidance about language and tone:
     **Example:** A primary key cannot be changed using `ALTER TABLE`.
 
     **Example:** If you leave versioned binaries on your servers, you do not need to do anything.
+
+## Inclusive Language
+
+We want our education materials to be inclusive and written with diversity in mind. This section provides general guidelines, best practices, and examples when writing docs or training materials. This is a work in progress and we welcome any feedback and additions.
+
+### Avoid ableist language
+
+An informal tone can allow for problematic ableist language due to figures of speech and colloquial language. Ableist language includes words like “crazy”, “insane”, “blind”, “dummy”, “cripple”, and more.
+
+Examples:
+- Replace _dummy_ with **placeholder, sample**
+- Replace _sanity-check_ with **final check, confirm**
+
+### Avoid unnecessarily gendered language
+
+Be aware of personal pronouns in examples.
+
+Best practices:
+
+- Try to avoid personal pronouns (i.e., use proper nouns, “the user”, etc.)
+- If personal pronoun is needed for clarity or conciseness, default to gender-neutral pronouns (they/them)
+- Be aware of other possible gendered language (e.g., man-hours)
+
+### Write diverse and inclusive examples
+
+Avoid examples that are US-specific or centric.
+
+Best practices:
+
+- Avoid US-specific holidays, sports, figures of speech, etc.
+- Use a diverse set of names in examples
+
+### Avoid unnecessarily violent language
+
+Avoid violent or harmful terms.
+
+Examples:
+
+- Replace _kill_ with **shutdown, end, stop**
+
+### Write about features and users in inclusive ways
+
+Avoid using socially-charged terms for features / technical concepts.
+
+Examples:
+
+- Replace _blacklist / whitelist_ with **denylist / allowlist**
+- Replace _master / slave_ with **main/principal/primary** and **secondary/subordinate**
+- Replace _native_ with **core, built-in, top-level, integrated, “built for”** or omit
 
 ## Capitalization and punctuation
 
