@@ -88,43 +88,89 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 
 Note: After removing commits, to push to an existing remote branch, you'll need to use the --force flag, e.g., git push --force origin <branch name>.
 
-## Generated Docs (SQL Diagrams and Function Tables)
+## Generated Docs
 
-We generate SQL [syntax diagrams](https://en.wikipedia.org/wiki/Syntax_diagram) and function syntax tables from source code using an internal tool called [`docgen`](https://github.com/cockroachdb/cockroach/tree/master/pkg/cmd/docgen).
+When support for new SQL statements or functions is added or updated, in addition to documenting the updates, you need to generate new SQL [syntax diagrams](https://en.wikipedia.org/wiki/Syntax_diagram) or function syntax tables. After generating the diagrams/tables, you need to add, commit, and push the changes to the `docs` repo as a part of the documentation PR. When syntax or usage is updated, make sure that you regenerate the diagrams/tables and replace old ones!
 
-When you build `cockroach` from source, the [makefile](https://github.com/cockroachdb/cockroach/blob/master/Makefile) calls `docgen` to generate BNF files for SQL diagrams to `docs/generated/sql/bnf` and function table markdown files to `docs/generated/sql`. The following lines are included in the `cockroach` makefile:
-``` make
-bin/.docgen_bnfs: bin/docgen
-	docgen grammar bnf docs/generated/sql/bnf --quiet
-	touch $@
+We generate diagrams and tables from source code using an internal tool called [`docgen`](https://github.com/cockroachdb/cockroach/tree/master/pkg/cmd/docgen). When you build `cockroach` from source, you build a number of other binaries included in the `cockroach` repo, including `docgen`.
 
-bin/.docgen_functions: bin/docgen
-	docgen functions docs/generated/sql --quiet
-	touch $@
-```
-
-When support for new SQL statements or functions is added, you need to generate new diagrams or tables with `docgen` and add, commit, and push them to the docs repo as a part of your doc update PR. When syntax or usage is updated, you need to regenerate the diagrams/tables and replace old ones.
-
-If you want to generate the doc files more quickly, you can run `docgen` manually. Every time you use `docgen` manually, make sure that you first do the following:
+To build `cockroach` (and `docgen`) from source:
 
 1. Go to your local copy of the `cockroach` repo.
-2. `git checkout master`
-3. `git pull`
-4. `make` (this takes a minute)
-5. `go install ./pkg/cmd/docgen`
+2. `$ git checkout master`
+3. `$ git pull`
+4. `$ make` (this takes a few minutes)
+
+You can then install `docgen`, which places the binary in your `GOPATH`, and enables you to call it from any directory:
+
+`$ go install ./pkg/cmd/docgen`
+
+To save time, you can also just build `docgen` by itself:
+
+1. Go to your local copy of the `cockroach` repo.
+2. `$ git checkout master`
+3. `$ git pull`
+4. `$ make bin/docgen`
+5. `$ go install ./pkg/cmd/docgen` 
+
+After `docgen` is installed, you can use it to generate diagrams and tables. `docgen` has two commands: `grammar` and `functions`. `docgen grammar` generates diagrams. `docgen functions` generates functions. See [SQL Diagrams](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#sql-diagrams) and [Functions](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#functions) for usage details. You can call also `docgen --help` for basic usage instructions.
 
 
-### SQL Diagrams (also called "railroad diagrams")
+### SQL Diagrams
 
-When you generate new SVG diagrams, make sure that you copy them over to the docs repo, in `docs/_includes/<version>/sql/diagrams/` for each version of CockroachDB for which the changes were made. 
+To generate SQL diagrams, use `docgen grammar`. `docgen grammar` has two commands: `svg` and `bnf`. `docgen grammar svg` calls a [Railroad Diagram generator](https://bottlecaps.de/rr/ui) tool that converts a [BNF](https://en.wikipedia.org/wiki/Backus%E2%80%93Naur_form) specification of SQL syntax to [XHTML](https://en.wikipedia.org/wiki/XHTML)-formatted diagrams. `docgen grammar svg` takes the diagram generator's XHTML output and converts it to proper HTML that we can use on our website. `docgen grammar bnf` generates new BNF files from [SQL grammar source code](https://github.com/cockroachdb/cockroach/blob/master/pkg/sql/parser/sql.y). 
 
-To make our SQL diagrams (also called "railroad diagrams") more usable and intuitive, you can also:
+Before you generate the diagrams, you need to generate the most up-to-date BNF files with `docgen grammar bnf`:
+```
+$ docgen grammar bnf <path to BNF output>
+``` 
+
+The `cockroach` [makefile](https://github.com/cockroachdb/cockroach/blob/master/Makefile) calls `docgen grammar bnf` to generate the BNF files to `cockroach/docs/generated/sql/bnf`:
+
+``` make
+bin/.docgen_bnfs: bin/docgen
+  docgen grammar bnf docs/generated/sql/bnf --quiet
+  touch $@
+```
+
+So, every time you build `cockroach` from source, new BNF files are generated. Note, however, that the Makefile does not call `docgen grammar svg` to generate new diagrams from the BNF files. You need to do this manually.
+
+By default, `docgen grammar svg` calls the Railroad Diagram generator API. This API is undocumented, and subject to change. As of 2/10/2020, we strongly recommend downloading the Railroad JAR file from the employee Google Drive. This JAR file is also undocumented, but it is not subject to change (it's just a file sitting in our Google Drive). To get the JAR file:
+
+1. Navigate to [Google Drive](drive.google.com).
+2. Log in with your company email.
+3. Search "Railroad".
+4. Download the `Railroad.jar` file.
+
+To use the Railroad JAR file, you must have Java 8 installed, and its JRE directory must be set as your `JAVA_HOME` environment variable!
+
+To set up Java 8 on macOS:
+
+1. `$ brew cask install adoptopenjdk8`
+2. Add the following line to the top of your `~/.bash_profile`:
+  `export JAVA_HOME=/Library/Java/JavaVirtualMachines/adoptopenjdk-8.jdk/Contents/Home`
+3. Source the `.bash_profile` and check your Java version:
+  `$ source ~/.bash_profile`
+  `$ java -version`
+  You should get `openjdk version "1.8.x" for the Java version. 
+
+After you install the Railroad JAR and Java 8, you are ready to generate new diagrams. To generate new diagrams, run `docgen grammar svg` with the `railroad` and `filter` flags:
+
+`$ docgen grammar svg <path to BNF files> <path to diagram output> --railroad=<path>/Railroad.jar --filter=<BNF file to filter on>`
+
+The first argument after `svg` specifies where the BNF files are located (usually in `cockroachdb/cockroach/docs/generated/sql/bnf`). The second argument specifies where to generate the diagrams (usually in `cockroachdb/docs/_includes/v20.1/sql/diagrams/`). The `railroad` flag tells `docgen` to use the JAR file instead of the API, and specifies where the `Railroad.jar` file is located. The `filter` flag filters the output on a specific BNF file name. If you specify no filter, `docgen` will generate diagrams for all of the grammar (we don't recommend this).
+
+When you generate new diagrams, make sure that you copy them over to the docs repo, in `docs/_includes/<version>/sql/diagrams/` for each version of CockroachDB for which the changes were made! 
+
+To make our SQL diagrams more usable and intuitive, you can also:
 - Rename parameters and unlink them so they don't point to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 - Inline parameters so users don't have to go to our [full SQL grammar](https://www.cockroachlabs.com/docs/sql-grammar.html).
 
 For info about generating SQL diagrams and making custom edits to diagrams, see [SQL Grammar Railroad Diagram Changes](https://github.com/cockroachdb/docs/wiki/SQL-Grammar-Railroad-Diagram-Changes).
 
 ### Functions
+
+The `cockroach` [makefile](https://github.com/cockroachdb/cockroach/blob/master/Makefile) calls `docgen` to generate function table markdown files to `docs/generated/sql`:
 
 When you generate new markdown tables, make sure that you copy them over to the docs repo, in `docs/_includes/<version>/sql/` for each version of CockroachDB for which the changes were made.
 
