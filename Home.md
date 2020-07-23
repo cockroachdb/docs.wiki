@@ -9,6 +9,7 @@ This page provides instructions for common docs tasks. It's intended for interna
 - [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
 - [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
 - [Generated Docs](https://github.com/cockroachdb/docs/wiki#generated-docs)
+- [Updating the Interactive SQL Help Text](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#updating-the-interactive-sql-help-text)
 - [Cluster Settings/Session Variables](https://github.com/cockroachdb/docs/wiki#cluster-settings-and-session-variables)
 - [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
 
@@ -179,6 +180,29 @@ To generate new function tables manually using `docgen`:
 1. `./docgen functions $HOME/go/src/github.com/cockroachdb/docs/_includes/<version>/sql` for each version of CockroachDB for which the changes were made.
 
 `docgen` pulls the description strings and function syntax from the function definitions in `cockroach/pkg/sql/sem/builtins/`. [`funcs.go`](https://github.com/cockroachdb/cockroach/blob/master/pkg/cmd/docgen/funcs.go) handles the function tables with function syntax for all [supported functions](https://www.cockroachlabs.com/docs/stable/functions-and-operators.html).
+
+## Updating the Interactive SQL Help Text
+
+When support for new SQL statements is added to `cockroach`, or existing SQL statement support is updated, the [`pkg/sql/parser/sql.y`](https://github.com/cockroachdb/cockroach/blob/master/pkg/sql/parser/sql.y) SQL grammar file is updated. Part of this update to the grammar file includes adding or editing the help text that describes the syntax and behavior of a particular statement. At the bottom of the help text is a link to that statement's documentation page, written as `%SeeAlso: WEBDOCS/statement.html`. 
+
+Prior to v20.2, this help text was entirely the responsibility of the engineer(s) working on the statement. Because statements are often added before documentation is available, and because engineering is not responsible for user-facing SQL statement documentation, the links added could point to the wrong page, or to no page at all. Starting in v20.2, if a documentation page does not exist for a statement, there will be no doc link. It is the writer's responsibility to add the link in the help text. 
+
+When you add a documentation page for a *new* SQL statement, or when you update the page name for a SQL statement, you must add/update the link to that page in the statement's help text in [`pkg/sql/parser/sql.y`](https://github.com/cockroachdb/cockroach/blob/master/pkg/sql/parser/sql.y). To do this:
+
+1. Create a new branch on your local fork of the [`cockroach` repo](https://github.com/cockroachdb/cockroach). Name it something like "docs-link-create-foo".
+1. Open `pkg/sql/parser/sql.y`, and find the `CREATE FOO` statement help text (it should start with `// %Help: CREATE FOO`).
+1. Locate the end of the help text (i.e., a break in the lines starting with `//`), and insert the following two lines: 
+    ```
+    //
+    // %SeeAlso: WEBDOCS/create-foo.html
+    ```
+    where `create-foo.md` is the name of the markdown file documenting the `CREATE FOO` statement.
+1. Save the file, stage and commit the change following the commit message guidelines (the commit title should begin with "`docs:`"), and then push the change to a new remote branch on your `cockroach` fork.
+1. Open a pull request from the remote branch on your `cockroach` fork. In the PR description, link to the docs issue for the new statement, and, if it makes sense, to the feature PR in `cockroach`.
+
+**Tip**: Look over the help text for a SQL statement before you start documenting the statement. This can help you come up with examples, better understand usage, and focus on which syntax/behavior aspects are the most important. 
+
+**Note**: When you *change* the name of a SQL statement docs file (or any docs file for that matter), always add `redirect`s from the file's previous name!
 
 ## Cluster Settings and Session Variables
 
