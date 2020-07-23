@@ -98,7 +98,7 @@ We generate diagrams and tables from source code using an internal tool called [
 To build `cockroach` (and `docgen`) from source:
 
 1. Go to your local copy of the `cockroach` repo.
-2. `$ git checkout master`
+2. `$ git checkout <tagged-version>`
 3. `$ git pull`
 4. `$ make` (this takes a few minutes)
 
@@ -109,7 +109,7 @@ You can then install `docgen`, which places the binary in your `GOPATH`, and ena
 To save time, you can also just build `docgen` by itself:
 
 1. Go to your local copy of the `cockroach` repo.
-2. `$ git checkout master`
+2. `$ git checkout <tagged-version>`
 3. `$ git pull`
 4. `$ make bin/docgen`
 5. `$ go install ./pkg/cmd/docgen` 
