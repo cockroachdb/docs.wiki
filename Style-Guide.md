@@ -96,7 +96,7 @@ Examples:
 
 - Replace _kill_ with **terminate**
 
-Note: Terminology around "kill" vs. "stop" vs. "terminate" is nuanced, as described [here](https://github.com/cockroachdb/docs/issues/7767#issuecomment-662028864. Use your best judgement.
+Note: Terminology around "kill" vs. "stop" vs. "terminate" is nuanced, as described [here](https://github.com/cockroachdb/docs/issues/7767#issuecomment-662028864). Use your best judgement.
 
 ### Write about features and users in inclusive ways
 
