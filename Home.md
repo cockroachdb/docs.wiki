@@ -1,17 +1,17 @@
 This page provides instructions for common docs tasks. It's intended for internal CockroachDB contributors working from branches in the docs repo rather than from external forks. 
 
-**Note:** With `git`, there are many ways to reach the same outcome. The `git` steps here are based on Jesse's current workflow. If there's a better/more efficient way to do something, please let him know. You can also use the [GitHub Desktop app](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#using-github-desktop).
+**Note:** With `git`, there are many ways to reach the same outcome. The `git` steps here are based on Jesse's current workflow. If there's a better/more efficient way to do something, please let him know. You can also use the [GitHub Desktop app](https://github.com/cockroachdb/docs/wiki#using-github-desktop).
 
-- [Start Writing](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#start-writing)
-- [Get Reviewed](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed)
-- [Publish](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#publish)
-- [Release Notes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#release-notes)
-- [Squash Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#squash-commits)
-- [Remove Commits](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#remove-commits)
+- [Start Writing](https://github.com/cockroachdb/docs/wiki#start-writing)
+- [Get Reviewed](https://github.com/cockroachdb/docs/wiki#get-reviewed)
+- [Publish](https://github.com/cockroachdb/docs/wiki#publish)
+- [Release Notes](https://github.com/cockroachdb/docs/wiki#release-notes)
+- [Squash Commits](https://github.com/cockroachdb/docs/wiki#squash-commits)
+- [Remove Commits](https://github.com/cockroachdb/docs/wiki#remove-commits)
 - [Generated Docs](https://github.com/cockroachdb/docs/wiki#generated-docs)
-- [Updating the Interactive SQL Help Text](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#updating-the-interactive-sql-help-text)
+- [Updating the Interactive SQL Help Text](https://github.com/cockroachdb/docs/wiki#updating-the-interactive-sql-help-text)
 - [Cluster Settings/Session Variables](https://github.com/cockroachdb/docs/wiki#cluster-settings-and-session-variables)
-- [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#add-search-synonyms)
+- [Add Search Synonyms](https://github.com/cockroachdb/docs/wiki#add-search-synonyms)
 
 ## Start Writing
 
@@ -31,7 +31,7 @@ When you're starting a new docs project:
 1. Stage your changes for commit: `git add .` (stage all changed files) or `git add <filename>` (stage a specific file).
 1. Commit your changes: `git commit -m "<concise message describing changes>"`.
 1. If you've made lots of little commits that aren't meaningful on their own, [squash](#squash) some of them.
-1. Start the [Review](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#get-reviewed) workflow.
+1. Start the [Review](https://github.com/cockroachdb/docs/wiki#get-reviewed) workflow.
 
 ## Get Reviewed
 
@@ -89,6 +89,24 @@ If you've somehow inherited unwanted commits from another branch, or if you simp
 
 Note: After removing commits, to push to an existing remote branch, you'll need to use the --force flag, e.g., git push --force origin <branch name>.
 
+## Embedding videos
+
+Product and Marketing regularly team up to create and publish excellent (and educational!) video content. The most common platform for publishing these educational videos is YouTube. When possible, we want to embed relevant video content into docs. To embed videos from YouTube:
+
+1. Go to the YouTube video page.
+1. Select *Share* at the bottom right of the video window.
+1. Select *Embed*, and copy the `<iframe>` displayed. This `<iframe>` includes an "`/embed`" URL.
+1. Create a new branch for the docs changes, and open the markdown file for the docs page(s) in which you would like to embed the video.
+1. Create a header for the video content (e.g. "`## Watch the demo`"), and then paste the `<iframe>` directly under the header.
+1. Open a PR, and check that the video content is loaded in the preview before adding reviewers.
+1. Let marketing know (i.e. Dan Kelly) that you have opened a PR with an embedded video.
+
+Here's an example: 
+ 
+* YouTube video: https://www.youtube.com/V--skgN_JMo
+* Markdown: https://github.com/cockroachdb/docs/blob/0fc2d2d22a5dbc7e82df46b5d583769e03d6b0ca/v20.1/follower-reads.md#watch-the-demo
+* Published HTML: https://www.cockroachlabs.com/docs/v20.1/follower-reads.html
+
 ## Generated Docs
 
 When support for new SQL statements or functions is added or updated, in addition to documenting the updates, you need to generate new SQL [syntax diagrams](https://en.wikipedia.org/wiki/Syntax_diagram) or function syntax tables. After generating the diagrams/tables, you need to add, commit, and push the changes to the `docs` repo as a part of the documentation PR. When syntax or usage is updated, make sure that you regenerate the diagrams/tables and replace old ones!
@@ -114,7 +132,7 @@ To save time, you can also just build `docgen` by itself:
 4. `$ make bin/docgen`
 5. `$ go install ./pkg/cmd/docgen` 
 
-After `docgen` is installed, you can use it to generate diagrams and tables. `docgen` has two commands: `grammar` and `functions`. `docgen grammar` generates diagrams. `docgen functions` generates functions. See [SQL Diagrams](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#sql-diagrams) and [Functions](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#functions) for usage details. You can call also `docgen --help` for basic usage instructions.
+After `docgen` is installed, you can use it to generate diagrams and tables. `docgen` has two commands: `grammar` and `functions`. `docgen grammar` generates diagrams. `docgen functions` generates functions. See [SQL Diagrams](https://github.com/cockroachdb/docs/wiki#sql-diagrams) and [Functions](https://github.com/cockroachdb/docs/wiki#functions) for usage details. You can call also `docgen --help` for basic usage instructions.
 
 
 ### SQL Diagrams
@@ -271,7 +289,7 @@ Once you're ready to have work reviewed:
 3. GitHub will load in your browser. Click **Create Pull Request**.
 4. In the PR, assign your initial reviewer, generally the CockroachDB engineer responsible for, or knowledgable about, the product area you're documenting.
 5. Edit your local branch based on feedback.
-6. [Commit changes](https://github.com/cockroachdb/docs/wiki/Common-Docs-Tasks#commit-changes)
+6. [Commit changes](https://github.com/cockroachdb/docs/wiki#commit-changes)
 7. To push edits to the server, click **Push Origin**.
 8. In the PR, assign someone from Docs to do a language/structure review. For new features, it's a good idea to assign someone from Product as well.
 9. Once you get LGTM from the reviewers, merge the PR and delete the remote branch.
