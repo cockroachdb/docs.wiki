@@ -29,7 +29,7 @@ Gemma | Lauren
 Eric | Ian
 Ian | Eric
 Rich | Lauren
-Ryan | Mike (Jesse until Mike starts)
+Ryan | Mike (Lauren until Mike starts)
 Mike | Ryan
 
 For 20.2 release cycle:
