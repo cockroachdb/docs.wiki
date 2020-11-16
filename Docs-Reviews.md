@@ -20,6 +20,18 @@ Step | Reviewer | Focus
 
 ## Docs review partners
 
+For 21.1 release cycle:
+
+Writer | Reviewer
+-------|---------
+Lauren | Rich
+Gemma | Lauren
+Eric | Ian
+Ian | Eric
+Rich | Lauren
+Ryan | Mike
+Mike | Ryan
+
 For 20.2 release cycle:
 
 Writer | Reviewer
