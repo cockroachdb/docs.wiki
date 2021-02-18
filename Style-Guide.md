@@ -151,7 +151,7 @@ Reference docs are informational and provide a comprehensive description of a Co
 Examples:
 
 - **SQL reference doc example:** [`CREATE TABLE`](https://www.cockroachlabs.com/docs/stable/create-table.html)
-- **CLI reference doc example:** [Use the Built-in SQL Client](https://www.cockroachlabs.com/docs/stable/use-the-built-in-sql-client.html)
+- **CLI reference doc example:** [`cockroach sql`](https://www.cockroachlabs.com/docs/stable/cockroach-sql.html)
 - **Task-based doc example:** [Orchestrate CockroachDB with Kubernetes](https://www.cockroachlabs.com/docs/stable/orchestrate-cockroachdb-with-kubernetes.html)
 
 ### Tutorials and examples
