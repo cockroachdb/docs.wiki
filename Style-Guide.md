@@ -13,9 +13,6 @@ Included in this guide:
 - [Capitalization and punctuation](#capitalization-and-punctuation)
 - [File conventions](#file-conventions)
 - [Documentation types](#documentation-types)
-    - [Reference and task-based docs](#reference-and-task-based-docs)
-    - [Tutorials and examples](#tutorials-and-examples)
-    - [Concept docs](#concept-docs)
 - [Components](#components)
     - [Headings](#headings)
     - [Text format](#text-format)
@@ -144,30 +141,72 @@ Each version's images are found in a directory named for the version under the `
 
 ## Documentation types
 
-### Reference and task-based docs
+There are four general documentation types:
 
-Reference docs are informational and provide a comprehensive description of a CockroachDB function or feature, while task-based docs are instructional and provide prescriptive, step-by-step guidance to help a user complete a specific task.
+- [How-to docs](#how-to-docs)
+- [Tutorials](#tutorials)
+- [Reference docs](#reference-docs)
+- [Conceptual docs](#conceptual-docs)
 
-Examples:
+When writing a document, you should follow these type definitions with a degree of flexibility, as there is some amount of cross-over between them.
+
+### How-to docs
+
+How-to docs provide step-by-step instructions on completing a specific goal. In contrast with [tutorials](#tutorials), how-to docs are discrete, action-based, and do not need to be limited to a specific use-case. 
+
+Here are some principles to follow when writing a how-to doc:
+
+- The title of the page should state an actionable goal for the user. For example, if the goal of a user is to start a cluster, the title of the how-to doc might be "Start a Cluster".
+- The title of the page, and the steps on the page, should be second-person imperative. For example, if the first step in starting a cluster is to generate certificates, then the first header on the page might be "Generate certificates" (as opposed to "Generating certificates" or "How to generate certificates").
+- Limit the amount of reference information on the page. You can add hyperlinks to the relevant sections of separate [reference docs](#reference-docs).
+- When using examples (e.g., code snippets, or dedicated task-based examples), aim for utility and simplicity. Lengthier examples are better for tutorials. A large number of smaller examples is better for reference docs.
+- If the instructions in the doc are ordered steps, the headings should include `Step N.` to denote the sequence of steps to follow.
+
+Here are some examples of how-to docs in our documentation:
+
+- [Create a CockroachCloud Cluster](https://www.cockroachlabs.com/docs/cockroachcloud/create-your-cluster.html)
+- [Upgrade to CockroachDB vX.X](https://www.cockroachlabs.com/docs/stable/upgrade-cockroach-version.html)
+
+### Tutorials
+
+Tutorials provide step-by-step instructions on using CockroachDB in the context of a specific use-case. In contrast with how-to docs, tutorials are meant to acquaint users with a specific feature of CockroachDB through an end-to-end example. As such, tutorials should be written in a more conversational [tone](#language-and-tone), as if they are teaching the user.
+
+Here are some principles to follow when writing a tutorial:
+
+- Headings should include `Step N.` to denote the sequence of steps to follow.
+- Limit the number of steps. Aim for the heuristic maximum of 10 steps.
+- Make the instructions prescriptive (i.e., tell the user exactly what to do).
+- Try to keep the tutorial self-contained. It's okay to link to reference information at the end of a step, but if you are being prescriptive, the reader shouldn't have to consult multiple pages to actually complete the tutorial.
+
+Here are some examples of tutorials in our documentation:
+
+- [JSON Support](https://www.cockroachlabs.com/docs/stable/demo-json-support.html)
+- [Spatial tutorial](https://www.cockroachlabs.com/docs/stable/spatial-tutorial.html)
+
+### Reference docs
+
+Reference docs provide information about a specific CockroachDB function, feature, or interface. Reference docs are detail-oriented, and should include all of the information available on a specific topic, without providing prescriptive guidance.
+
+Here are some principles to follow when writing reference docs:
+
+- Reference docs should be comprehensive and (above all else) accurate. This principle might apply to other doc types, but it is especially important for reference docs, as they are the ultimate source of truth (i.e., the "reference") for users of a particular feature or interface.
+- Reference docs should be succinct. Prose is better suited for [conceptual docs](#conceptual-docs).
+
+Here are some examples of reference docs in our documentation:
 
 - **SQL reference doc example:** [`CREATE TABLE`](https://www.cockroachlabs.com/docs/stable/create-table.html)
 - **CLI reference doc example:** [`cockroach sql`](https://www.cockroachlabs.com/docs/stable/cockroach-sql.html)
-- **Task-based doc example:** [Orchestrate CockroachDB with Kubernetes](https://www.cockroachlabs.com/docs/stable/orchestrate-cockroachdb-with-kubernetes.html)
 
-### Tutorials and examples
+### Conceptual docs
 
-Tutorials and examples are educational docs or sections meant to acquaint users with CockroachDB and its features. These docs should be written in a more conversational [tone](#language-and-tone), as if they are teaching the user.
+Concept docs explain how a particular feature works, or how a specific system is designed. Conceptual docs do not provide prescriptive guidance or instruction.
 
-Headings in tutorials should include `Step N.` to denote the sequence of steps to follow.
+Here are some principles to follow when writing conceptual docs:
 
-- **Tutorial example:** [JSON Support](https://www.cockroachlabs.com/docs/stable/demo-json-support)
-- **Example examples:** [Define Table Partitions](https://www.cockroachlabs.com/docs/stable/partitioning.html#examples), [Manage Roles](https://www.cockroachlabs.com/docs/stable/roles.html#example)
+- Do not assume that your reader knows everything. Provide as much relevant information as you can, and then link to other, external docs as necessary.
+- Don't limit your content to words and tables. Use graphs and charts when you can.
 
-### Concept docs
-
-Concept docs are guides that detail how CockroachDB is built, but does not explain how you should architect an application using CockroachDB.
-
-Examples:
+Here are some examples of conceptual docs in our documentation:
 
 - [Architecture Overview](https://www.cockroachlabs.com/docs/stable/architecture/overview.html)
 - [SQL Layer](https://www.cockroachlabs.com/docs/stable/architecture/sql-layer.html)
