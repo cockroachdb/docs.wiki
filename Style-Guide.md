@@ -578,6 +578,8 @@ Use images to clarify a topic, but only use them as needed. Images are either:
 - **Screenshots** - Provide a UI visual. Screenshots should show enough of the UI that the user can easily orient themselves and understand what they are being shown. If a screenshot needs an annotation, use a red box.
 - **Diagrams** - Provide a visual of a complicated theory. Diagrams should be simple and easy to read.
 
+**Note**: Screenshots are difficult to keep current, and impact the accessibility of our documentation. Screenshots should only be added to the docs if they are necessary for the user to accomplish a task or understand a feature. For example, a screenshot of a Contention metric graph in the DB Console could be necessary if it is used as an example of a cluster with high contention in a how-to on troubleshooting performance. It is not necessary in a reference topic about the DB Console user-interface. If you add a screenshot to a topic, make sure the topic describes what is being shown in the screenshot for SEO and accessibility for visually impaired users.
+
 Use the following HTML and liquid to include an image in a markdown page:
 
 ~~~ html
