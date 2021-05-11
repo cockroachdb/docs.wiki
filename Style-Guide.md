@@ -68,13 +68,19 @@ Examples:
 
 ### Avoid unnecessarily gendered language
 
-Be aware of personal pronouns in examples.
+Be aware of personal pronouns in examples and outdated gendered terms.
 
 Best practices:
 
 - Try to avoid personal pronouns (i.e., use proper nouns, “the user”, etc.)
 - If personal pronoun is needed for clarity or conciseness, default to gender-neutral pronouns (they/them)
-- Be aware of other possible gendered language (e.g., man-hours)
+- Be aware of other possible gendered language (e.g., man-hours, man-in-the-middle attacks), and find alternatives.
+
+Examples:
+
+- Replace _man hours_ with one of: **work hours**, **staff hours**, **person hours**.
+- Replace _manning_ with **staffing**.
+- Replace _man-in-the-middle attack_ with **machine-in-the-middle attack**.
 
 ### Write diverse and inclusive examples
 
@@ -102,7 +108,7 @@ Avoid using socially-charged terms for features / technical concepts.
 Examples:
 
 - Replace _blacklist / whitelist_ with **denylist / allowlist**
-- Replace _master / slave_ with **main/principal/primary** and **secondary/subordinate**
+- Replace _master / slave_ with **main/principal/primary/manager** and **secondary/subordinate/worker**
 - Replace _native_ with **core, built-in, top-level, integrated, “built for”** or omit
 
 ## Capitalization and punctuation
