@@ -24,6 +24,7 @@ Included in this guide:
     - [Tables](#tables)
     - [Lists](#lists)
     - [Images](#images)
+- [Terminology and word usage](#terminology-and-word-usage)
 
 ## Style and tone
 
@@ -593,3 +594,10 @@ Use the following HTML and liquid to include an image in a markdown page:
 ~~~
 
 Example: [Decommission Nodes](https://www.cockroachlabs.com/docs/stable/remove-nodes.html#step-1-check-the-node-before-decommissioning)
+
+## Terminology and word usage
+
+Term | Classification | Note
+--- |:---:| ---
+Postgres | 🔴 | This is a nickname for PostgreSQL. Use PostgreSQL instead: it’s the official name, our docs site and Google treat these as synonyms, and Cmd+F on `Postgres` will still find `PostgreSQL`.
+PostgreSQL | 🟢 | Preferred over Postgres. 
