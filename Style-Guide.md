@@ -17,7 +17,8 @@ Included in this guide:
     - [Headings](#headings)
     - [Text format](#text-format)
     - [Links](#links)
-    - [Tips, notes, and warnings](#tips-notes-and-warnings)  
+    - [Tips, notes, and warnings](#tips-notes-and-warnings)
+    - [Product names](#product-names)
     - [Code](#code)
     - [Examples](#examples)
     - [Version tags](#version-tags)      
@@ -362,6 +363,22 @@ To insert a warning, use the following code:
 ~~~
 
 Each liquid tag should be on its own line. Markdown can be used within the highlighted text.
+
+### Product names
+
+All product names should be written as liquid variables unless part of front-matter, file names, or non-markdown files. Use the following code in place of product names:
+
+**CockroachCloud Free (beta)** : `{{ site.data.products.serverless }}`
+
+**CockroachCloud Free** : `{{ site.data.products.serverless-plan }}`
+
+**CockroachCloud** : `{{ site.data.products.dedicated }}` (This is the Dedicated plan, not to be confused with CockroachCloud in general.)
+
+**Core** : `{{ site.data.products.core }}`
+
+**Enterprise** : `{{ site.data.products.enterprise }}`
+
+**CockroachCloud** : `{{ site.data.products.db }}`
 
 ### Code
 
