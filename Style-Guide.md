@@ -556,6 +556,10 @@ To nest a list under a list item, start the list on the next line (no empty line
     - This is a bullet.
 
 1. This is a step.
+
+    This is a nested paragraph.
+    - This is a bullet.
+    - This is a bullet.
 ```
 
 #### Nesting paragraphs or code blocks
