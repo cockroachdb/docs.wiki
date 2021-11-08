@@ -368,17 +368,17 @@ Each liquid tag should be on its own line. Markdown can be used within the highl
 
 All product names except CockroachDB should be written as liquid variables unless part of front-matter, file names, or non-markdown files. Use the following code in place of product names:
 
-**CockroachCloud Free (beta)** : `{{ site.data.products.serverless }}`
+**CockroachDB Serverless (beta)** : `{{ site.data.products.serverless }}`
 
-**CockroachCloud Free** : `{{ site.data.products.serverless-plan }}`
+**CockroachDB Serverless** : `{{ site.data.products.serverless-plan }}`
 
-**CockroachCloud** : `{{ site.data.products.dedicated }}` (This is the Dedicated plan, not to be confused with CockroachCloud in general.)
+**CockroachDB Dedicated** : `{{ site.data.products.dedicated }}`
 
-**Core** : `{{ site.data.products.core }}`
+**CockroachDB Self-Hosted** : `{{ site.data.products.core }}`
 
 **Enterprise** : `{{ site.data.products.enterprise }}`
 
-**CockroachCloud** : `{{ site.data.products.db }}`
+**CockroachDB Cloud** : `{{ site.data.products.db }}`
 
 ### Code
 
