@@ -112,6 +112,7 @@ Examples:
 - Replace _blacklist / whitelist_ with **denylist / allowlist**
 - Replace _master / slave_ with **main/principal/primary/manager** and **secondary/subordinate/worker**
 - Replace _native_ with **core, built-in, top-level, integrated, “built for”** or omit
+- Replace _old_ with **existing, previous, first, original**
 
 ## Capitalization and punctuation
 
