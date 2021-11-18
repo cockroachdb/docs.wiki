@@ -103,6 +103,14 @@ Examples:
 
 Note: Terminology around "kill" vs. "stop" vs. "terminate" is nuanced, as described [here](https://github.com/cockroachdb/docs/issues/7767#issuecomment-662028864). Use your best judgement.
 
+### Write accessible documentation
+
+Don't use directional terms as the only clue to location. Left, right, up, down, above, and below aren’t very useful for people who use screen-reading software. Good replacements are "preceding" and "following". If you must use a directional term, provide additional text about the location, such as in the Save As dialog box, on the Standard toolbar, or in the title bar.
+
+Provide Alt text that adequately summarizes the intent of each image.
+
+Use meaningful link text. For example, don't use "here" or "this documentation".
+
 ### Write about features and users in inclusive ways
 
 Avoid using socially-charged terms for features / technical concepts.
